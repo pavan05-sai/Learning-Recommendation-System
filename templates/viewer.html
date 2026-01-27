@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+{% block title %}Viewing {{ subject }} - LearningAI{% endblock %}
+{% block content %}
+<div class="viewer-container">
+    <div class="viewer-header">
+        <div class="subject-title">
+            <h2>{{ "📺" if res_type == 'video' else "📝" }} {{ subject }}</h2>
+            <p class="viewer-hint">Viewing direct resource for your domain</p>
+        </div>
+        <div class="viewer-actions">
+            <a href="{{ embed_url }}" target="_blank" class="btn-primary" style="margin-right: 0.5rem;">↗️ Open in New
+                Tab</a>
+            <a href="{{ url_for('dashboard') }}" class="btn-secondary">Back to Dashboard</a>
+        </div>
+    </div>
+
+    {% if is_embeddable %}
+    <div class="iframe-wrapper">
+        <iframe src="{{ embed_url }}" frameborder="0" allowfullscreen></iframe>
+    </div>
+    {% else %}
+    <div class="redirect-wrapper">
+        <div class="redirect-content">
+            <div class="redirect-icon">
+                {% if res_type == 'video' %}
+                <span>🎬</span>
+                {% else %}
+                <span>📚</span>
+                {% endif %}
+            </div>
+            <h3>{{ subject }} {{ 'Videos' if res_type == 'video' else 'Notes' }}</h3>
+            <p>Click the button below to view {{ 'video tutorials' if res_type == 'video' else 'notes and resources' }}
+                for this subject on {{ 'YouTube' if res_type == 'video' else 'the web' }}.</p>
+            <a href="{{ embed_url }}" target="_blank" class="btn-primary btn-large">
+                {% if res_type == 'video' %}
+                ▶️ Watch Videos on YouTube
+                {% else %}
+                📄 View Notes
+                {% endif %}
+            </a>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="viewer-footer">
+        {% if is_embeddable %}
+        <p>If the content is blocked or not loading, click "Open in New Tab" above for full access.</p>
+        {% else %}
+        <p>Content opens in a new tab for the best viewing experience.</p>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    .viewer-container {
+        height: 85vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .viewer-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        margin-bottom: 1rem;
+    }
+
+    .subject-title h2 {
+        margin: 0;
+        font-size: 1.5rem;
+    }
+
+    .viewer-hint {
+        font-size: 0.8rem;
+        color: #888;
+        margin: 2px 0 0 0;
+    }
+
+    .viewer-actions {
+        display: flex;
+        align-items: center;
+    }
+
+    .iframe-wrapper {
+        flex: 1;
+        background: #000;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+
+    .redirect-wrapper {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(145deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9));
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: var(--shadow);
+    }
+
+    .redirect-content {
+        text-align: center;
+        padding: 3rem;
+        max-width: 500px;
+    }
+
+    .redirect-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+        0%,
+        100% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.1);
+        }
+    }
+
+    .redirect-content h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: #fff;
+    }
+
+    .redirect-content p {
+        color: #94a3b8;
+        margin-bottom: 2rem;
+        line-height: 1.6;
+    }
+
+    .btn-large {
+        padding: 1rem 2rem;
+        font-size: 1.1rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .viewer-footer {
+        text-align: center;
+        margin-top: 10px;
+        color: #666;
+        font-size: 0.85rem;
+    }
+</style>
+{% endblock %}

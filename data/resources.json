@@ -1,0 +1,4482 @@
+[
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 1,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 1,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 1,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 1,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 1,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 2,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 2,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 2,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 2,
+    "subject": "Programming Fundamentals",
+    "note_url": "https://www.geeksforgeeks.org/programming-fundamentals/",
+    "video_url": "https://www.youtube.com/embed/zOjov-2OZ0E"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 2,
+    "subject": "Data Structures",
+    "note_url": "https://www.geeksforgeeks.org/data-structures/",
+    "video_url": "https://www.youtube.com/embed/8hly31xKli0"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 3,
+    "subject": "Programming Fundamentals",
+    "note_url": "https://www.geeksforgeeks.org/programming-fundamentals/",
+    "video_url": "https://www.youtube.com/embed/zOjov-2OZ0E"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 3,
+    "subject": "Data Structures",
+    "note_url": "https://www.geeksforgeeks.org/data-structures/",
+    "video_url": "https://www.youtube.com/embed/8hly31xKli0"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 3,
+    "subject": "Algorithms",
+    "note_url": "https://www.geeksforgeeks.org/algorithms/",
+    "video_url": "https://www.youtube.com/embed/0IAPZzGSbME"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 3,
+    "subject": "Operating Systems",
+    "note_url": "https://www.geeksforgeeks.org/operating-systems/",
+    "video_url": "https://www.youtube.com/embed/vBURTt3pGJ8"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 3,
+    "subject": "DBMS",
+    "note_url": "https://www.geeksforgeeks.org/dbms/",
+    "video_url": "https://www.youtube.com/embed/kBdlM6hNDAE"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 4,
+    "subject": "Operating Systems",
+    "note_url": "https://www.geeksforgeeks.org/operating-systems/",
+    "video_url": "https://www.youtube.com/embed/vBURTt3pGJ8"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 4,
+    "subject": "DBMS",
+    "note_url": "https://www.geeksforgeeks.org/dbms/",
+    "video_url": "https://www.youtube.com/embed/kBdlM6hNDAE"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 4,
+    "subject": "Computer Networks",
+    "note_url": "https://www.geeksforgeeks.org/computer-networks/",
+    "video_url": "https://www.youtube.com/embed/VwN91x5i25g"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 4,
+    "subject": "Software Engineering",
+    "note_url": "https://www.geeksforgeeks.org/software-engineering/",
+    "video_url": "https://www.youtube.com/embed/uJpQlyT-Rzs"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 4,
+    "subject": "Web Technologies",
+    "note_url": "https://www.geeksforgeeks.org/web-technologies/",
+    "video_url": "https://www.youtube.com/embed/G3e-cpL7ofc"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 5,
+    "subject": "Software Engineering",
+    "note_url": "https://www.geeksforgeeks.org/software-engineering/",
+    "video_url": "https://www.youtube.com/embed/uJpQlyT-Rzs"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 5,
+    "subject": "Web Technologies",
+    "note_url": "https://www.geeksforgeeks.org/web-technologies/",
+    "video_url": "https://www.youtube.com/embed/G3e-cpL7ofc"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 5,
+    "subject": "AI Basics",
+    "note_url": "https://www.geeksforgeeks.org/ai-basics/",
+    "video_url": "https://www.youtube.com/embed/JMUxmLyrhSk"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 5,
+    "subject": "Cloud Computing",
+    "note_url": "https://www.geeksforgeeks.org/cloud-computing/",
+    "video_url": "https://www.youtube.com/embed/M988_fsOSWo"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 5,
+    "subject": "Machine Learning",
+    "note_url": "https://www.geeksforgeeks.org/machine-learning/",
+    "video_url": "https://www.youtube.com/embed/i_LwzRVP7bg"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 6,
+    "subject": "Cloud Computing",
+    "note_url": "https://www.geeksforgeeks.org/cloud-computing/",
+    "video_url": "https://www.youtube.com/embed/M988_fsOSWo"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 6,
+    "subject": "Machine Learning",
+    "note_url": "https://www.geeksforgeeks.org/machine-learning/",
+    "video_url": "https://www.youtube.com/embed/i_LwzRVP7bg"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 6,
+    "subject": "Compiler Design",
+    "note_url": "https://www.geeksforgeeks.org/compiler-design/",
+    "video_url": "https://www.youtube.com/embed/Qkwj65l_96I"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 6,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 6,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 7,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 7,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 7,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 7,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 7,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 8,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 8,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 8,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 8,
+    "subject": "Programming Fundamentals",
+    "note_url": "https://www.geeksforgeeks.org/programming-fundamentals/",
+    "video_url": "https://www.youtube.com/embed/zOjov-2OZ0E"
+  },
+  {
+    "branch": "Computer Science Engineering",
+    "semester": 8,
+    "subject": "Data Structures",
+    "note_url": "https://www.geeksforgeeks.org/data-structures/",
+    "video_url": "https://www.youtube.com/embed/8hly31xKli0"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 1,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 1,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 1,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 1,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 1,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 2,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 2,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 2,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 2,
+    "subject": "IT Fundamentals",
+    "note_url": "https://www.geeksforgeeks.org/it-fundamentals/",
+    "video_url": "https://www.youtube.com/embed/0J-4Ks8SPPA"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 2,
+    "subject": "Networking",
+    "note_url": "https://www.geeksforgeeks.org/networking/",
+    "video_url": "https://www.youtube.com/embed/qiQR5rTSshw"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 3,
+    "subject": "IT Fundamentals",
+    "note_url": "https://www.geeksforgeeks.org/it-fundamentals/",
+    "video_url": "https://www.youtube.com/embed/0J-4Ks8SPPA"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 3,
+    "subject": "Networking",
+    "note_url": "https://www.geeksforgeeks.org/networking/",
+    "video_url": "https://www.youtube.com/embed/qiQR5rTSshw"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 3,
+    "subject": "Database Systems",
+    "note_url": "https://www.geeksforgeeks.org/database-systems/",
+    "video_url": "https://www.youtube.com/embed/kBdlM6hNDAE"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 3,
+    "subject": "Web Programming",
+    "note_url": "https://www.geeksforgeeks.org/web-programming/",
+    "video_url": "https://www.youtube.com/embed/pQN-pnXPaVg"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 3,
+    "subject": "Cyber Security Basics",
+    "note_url": "https://www.geeksforgeeks.org/cyber-security-basics/",
+    "video_url": "https://www.youtube.com/embed/inWWhr5tnEA"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 4,
+    "subject": "Web Programming",
+    "note_url": "https://www.geeksforgeeks.org/web-programming/",
+    "video_url": "https://www.youtube.com/embed/pQN-pnXPaVg"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 4,
+    "subject": "Cyber Security Basics",
+    "note_url": "https://www.geeksforgeeks.org/cyber-security-basics/",
+    "video_url": "https://www.youtube.com/embed/inWWhr5tnEA"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 4,
+    "subject": "Scripting Languages",
+    "note_url": "https://www.geeksforgeeks.org/scripting-languages/",
+    "video_url": "https://www.youtube.com/embed/rfscVS0vtbw"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 4,
+    "subject": "E-Commerce",
+    "note_url": "https://www.geeksforgeeks.org/e-commerce/",
+    "video_url": "https://www.youtube.com/embed/dOUlpBjpNBs"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 4,
+    "subject": "Mobile Computing",
+    "note_url": "https://www.geeksforgeeks.org/mobile-computing/",
+    "video_url": "https://www.youtube.com/embed/fis26HvvDII"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 5,
+    "subject": "E-Commerce",
+    "note_url": "https://www.geeksforgeeks.org/e-commerce/",
+    "video_url": "https://www.youtube.com/embed/dOUlpBjpNBs"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 5,
+    "subject": "Mobile Computing",
+    "note_url": "https://www.geeksforgeeks.org/mobile-computing/",
+    "video_url": "https://www.youtube.com/embed/fis26HvvDII"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 5,
+    "subject": "Data Mining",
+    "note_url": "https://www.geeksforgeeks.org/data-mining/",
+    "video_url": "https://www.youtube.com/embed/qZjZX-4zLoM"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 5,
+    "subject": "Cloud Architecture",
+    "note_url": "https://www.geeksforgeeks.org/cloud-architecture/",
+    "video_url": "https://www.youtube.com/embed/M988_fsOSWo"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 5,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 6,
+    "subject": "Cloud Architecture",
+    "note_url": "https://www.geeksforgeeks.org/cloud-architecture/",
+    "video_url": "https://www.youtube.com/embed/M988_fsOSWo"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 6,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 6,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 6,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 6,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 7,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 7,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 7,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 7,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 7,
+    "subject": "IT Fundamentals",
+    "note_url": "https://www.geeksforgeeks.org/it-fundamentals/",
+    "video_url": "https://www.youtube.com/embed/0J-4Ks8SPPA"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 8,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 8,
+    "subject": "IT Fundamentals",
+    "note_url": "https://www.geeksforgeeks.org/it-fundamentals/",
+    "video_url": "https://www.youtube.com/embed/0J-4Ks8SPPA"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 8,
+    "subject": "Networking",
+    "note_url": "https://www.geeksforgeeks.org/networking/",
+    "video_url": "https://www.youtube.com/embed/qiQR5rTSshw"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 8,
+    "subject": "Database Systems",
+    "note_url": "https://www.geeksforgeeks.org/database-systems/",
+    "video_url": "https://www.youtube.com/embed/kBdlM6hNDAE"
+  },
+  {
+    "branch": "Information Technology",
+    "semester": 8,
+    "subject": "Web Programming",
+    "note_url": "https://www.geeksforgeeks.org/web-programming/",
+    "video_url": "https://www.youtube.com/embed/pQN-pnXPaVg"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 1,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 1,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 1,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 1,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 1,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 2,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 2,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 2,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 2,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 2,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 3,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 3,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 3,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 3,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 3,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 4,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 4,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 4,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 4,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 4,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 5,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 5,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 5,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 5,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 5,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 6,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 6,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 6,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 6,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 6,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 7,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 7,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 7,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 7,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 7,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 8,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 8,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 8,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 8,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Artificial Intelligence & Machine Learning",
+    "semester": 8,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 1,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 1,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 1,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 1,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 1,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 2,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 2,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 2,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 2,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 2,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 3,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 3,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 3,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 3,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 3,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 4,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 4,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 4,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 4,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 4,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 5,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 5,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 5,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 5,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 5,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 6,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 6,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 6,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 6,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 6,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 7,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 7,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 7,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 7,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 7,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 8,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 8,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 8,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 8,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Data Science",
+    "semester": 8,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 1,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 1,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 1,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 1,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 1,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 2,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 2,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 2,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 2,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 2,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 3,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 3,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 3,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 3,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 3,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 4,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 4,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 4,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 4,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 4,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 5,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 5,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 5,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 5,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 5,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 6,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 6,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 6,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 6,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 6,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 7,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 7,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 7,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 7,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 7,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 8,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 8,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 8,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 8,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Web Development",
+    "semester": 8,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 1,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 1,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 1,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 1,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 1,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 2,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 2,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 2,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 2,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 2,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 3,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 3,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 3,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 3,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 3,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 4,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 4,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 4,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 4,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 4,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 5,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 5,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 5,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 5,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 5,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 6,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 6,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 6,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 6,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 6,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 7,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 7,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 7,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 7,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 7,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 8,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 8,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 8,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 8,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Cyber Security",
+    "semester": 8,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 1,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 1,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 1,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 1,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 1,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 2,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 2,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 2,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 2,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 2,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 3,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 3,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 3,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 3,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 3,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 4,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 4,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 4,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 4,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 4,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 5,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 5,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 5,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 5,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 5,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 6,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 6,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 6,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 6,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 6,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 7,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 7,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 7,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 7,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 7,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 8,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 8,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 8,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 8,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Cloud & DevOps",
+    "semester": 8,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 1,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 1,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 1,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 1,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 1,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 2,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 2,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 2,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 2,
+    "subject": "Engineering Mechanics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mechanics/",
+    "video_url": "https://www.youtube.com/embed/b1t41Q3xRM8"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 2,
+    "subject": "Thermodynamics",
+    "note_url": "https://www.geeksforgeeks.org/thermodynamics/",
+    "video_url": "https://www.youtube.com/embed/fDLCF1atUBE"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 3,
+    "subject": "Engineering Mechanics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mechanics/",
+    "video_url": "https://www.youtube.com/embed/b1t41Q3xRM8"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 3,
+    "subject": "Thermodynamics",
+    "note_url": "https://www.geeksforgeeks.org/thermodynamics/",
+    "video_url": "https://www.youtube.com/embed/fDLCF1atUBE"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 3,
+    "subject": "Fluid Mechanics",
+    "note_url": "https://www.geeksforgeeks.org/fluid-mechanics/",
+    "video_url": "https://www.youtube.com/embed/PXbYRD6kes0"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 3,
+    "subject": "Strength of Materials",
+    "note_url": "https://www.geeksforgeeks.org/strength-of-materials/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Strength%20of%20Materials%20Mechanical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 3,
+    "subject": "Machine Design",
+    "note_url": "https://www.geeksforgeeks.org/machine-design/",
+    "video_url": "https://www.youtube.com/embed/5mMNkqfXhwE"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 4,
+    "subject": "Strength of Materials",
+    "note_url": "https://www.geeksforgeeks.org/strength-of-materials/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Strength%20of%20Materials%20Mechanical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 4,
+    "subject": "Machine Design",
+    "note_url": "https://www.geeksforgeeks.org/machine-design/",
+    "video_url": "https://www.youtube.com/embed/5mMNkqfXhwE"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 4,
+    "subject": "Manufacturing Processes",
+    "note_url": "https://www.geeksforgeeks.org/manufacturing-processes/",
+    "video_url": "https://www.youtube.com/embed/m8fUk3RlY0Y"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 4,
+    "subject": "Heat Transfer",
+    "note_url": "https://www.geeksforgeeks.org/heat-transfer/",
+    "video_url": "https://www.youtube.com/embed/qPi8tOcK7Gs"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 4,
+    "subject": "Robotics",
+    "note_url": "https://www.geeksforgeeks.org/robotics/",
+    "video_url": "https://www.youtube.com/embed/1I7K7J8bhf8"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 5,
+    "subject": "Heat Transfer",
+    "note_url": "https://www.geeksforgeeks.org/heat-transfer/",
+    "video_url": "https://www.youtube.com/embed/qPi8tOcK7Gs"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 5,
+    "subject": "Robotics",
+    "note_url": "https://www.geeksforgeeks.org/robotics/",
+    "video_url": "https://www.youtube.com/embed/1I7K7J8bhf8"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 5,
+    "subject": "Automobile Engineering",
+    "note_url": "https://www.geeksforgeeks.org/automobile-engineering/",
+    "video_url": "https://www.youtube.com/embed/fRBpZ0cSCLI"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 5,
+    "subject": "CAD/CAM",
+    "note_url": "https://www.geeksforgeeks.org/cad/cam/",
+    "video_url": "https://www.youtube.com/embed/xJF0kAkU19g"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 5,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 6,
+    "subject": "CAD/CAM",
+    "note_url": "https://www.geeksforgeeks.org/cad/cam/",
+    "video_url": "https://www.youtube.com/embed/xJF0kAkU19g"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 6,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 6,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 6,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 6,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 7,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 7,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 7,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 7,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 7,
+    "subject": "Engineering Mechanics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mechanics/",
+    "video_url": "https://www.youtube.com/embed/b1t41Q3xRM8"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 8,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 8,
+    "subject": "Engineering Mechanics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mechanics/",
+    "video_url": "https://www.youtube.com/embed/b1t41Q3xRM8"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 8,
+    "subject": "Thermodynamics",
+    "note_url": "https://www.geeksforgeeks.org/thermodynamics/",
+    "video_url": "https://www.youtube.com/embed/fDLCF1atUBE"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 8,
+    "subject": "Fluid Mechanics",
+    "note_url": "https://www.geeksforgeeks.org/fluid-mechanics/",
+    "video_url": "https://www.youtube.com/embed/PXbYRD6kes0"
+  },
+  {
+    "branch": "Mechanical Engineering",
+    "semester": 8,
+    "subject": "Strength of Materials",
+    "note_url": "https://www.geeksforgeeks.org/strength-of-materials/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Strength%20of%20Materials%20Mechanical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 1,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 1,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 1,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 1,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 1,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 2,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 2,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 2,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 2,
+    "subject": "Electrical Engineering Core 1",
+    "note_url": "https://www.geeksforgeeks.org/electrical-engineering-core-1/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electrical%20Engineering%20Core%201%20Electrical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 2,
+    "subject": "Electrical Engineering Core 2",
+    "note_url": "https://www.geeksforgeeks.org/electrical-engineering-core-2/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electrical%20Engineering%20Core%202%20Electrical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 3,
+    "subject": "Electrical Engineering Core 1",
+    "note_url": "https://www.geeksforgeeks.org/electrical-engineering-core-1/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electrical%20Engineering%20Core%201%20Electrical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 3,
+    "subject": "Electrical Engineering Core 2",
+    "note_url": "https://www.geeksforgeeks.org/electrical-engineering-core-2/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electrical%20Engineering%20Core%202%20Electrical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 3,
+    "subject": "Electrical Engineering Core 3",
+    "note_url": "https://www.geeksforgeeks.org/electrical-engineering-core-3/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electrical%20Engineering%20Core%203%20Electrical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 3,
+    "subject": "Electrical Engineering Core 4",
+    "note_url": "https://www.geeksforgeeks.org/electrical-engineering-core-4/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electrical%20Engineering%20Core%204%20Electrical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 3,
+    "subject": "Electrical Engineering Core 5",
+    "note_url": "https://www.geeksforgeeks.org/electrical-engineering-core-5/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electrical%20Engineering%20Core%205%20Electrical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 4,
+    "subject": "Electrical Engineering Core 4",
+    "note_url": "https://www.geeksforgeeks.org/electrical-engineering-core-4/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electrical%20Engineering%20Core%204%20Electrical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 4,
+    "subject": "Electrical Engineering Core 5",
+    "note_url": "https://www.geeksforgeeks.org/electrical-engineering-core-5/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electrical%20Engineering%20Core%205%20Electrical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 4,
+    "subject": "Electrical Engineering Core 6",
+    "note_url": "https://www.geeksforgeeks.org/electrical-engineering-core-6/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electrical%20Engineering%20Core%206%20Electrical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 4,
+    "subject": "Electrical Engineering Core 7",
+    "note_url": "https://www.geeksforgeeks.org/electrical-engineering-core-7/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electrical%20Engineering%20Core%207%20Electrical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 4,
+    "subject": "Electrical Engineering Core 8",
+    "note_url": "https://www.geeksforgeeks.org/electrical-engineering-core-8/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electrical%20Engineering%20Core%208%20Electrical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 5,
+    "subject": "Electrical Engineering Core 7",
+    "note_url": "https://www.geeksforgeeks.org/electrical-engineering-core-7/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electrical%20Engineering%20Core%207%20Electrical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 5,
+    "subject": "Electrical Engineering Core 8",
+    "note_url": "https://www.geeksforgeeks.org/electrical-engineering-core-8/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electrical%20Engineering%20Core%208%20Electrical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 5,
+    "subject": "Electrical Engineering Core 9",
+    "note_url": "https://www.geeksforgeeks.org/electrical-engineering-core-9/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electrical%20Engineering%20Core%209%20Electrical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 5,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 5,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 6,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 6,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 6,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 6,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 6,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 7,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 7,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 7,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 7,
+    "subject": "Electrical Engineering Core 1",
+    "note_url": "https://www.geeksforgeeks.org/electrical-engineering-core-1/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electrical%20Engineering%20Core%201%20Electrical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 7,
+    "subject": "Electrical Engineering Core 2",
+    "note_url": "https://www.geeksforgeeks.org/electrical-engineering-core-2/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electrical%20Engineering%20Core%202%20Electrical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 8,
+    "subject": "Electrical Engineering Core 1",
+    "note_url": "https://www.geeksforgeeks.org/electrical-engineering-core-1/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electrical%20Engineering%20Core%201%20Electrical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 8,
+    "subject": "Electrical Engineering Core 2",
+    "note_url": "https://www.geeksforgeeks.org/electrical-engineering-core-2/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electrical%20Engineering%20Core%202%20Electrical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 8,
+    "subject": "Electrical Engineering Core 3",
+    "note_url": "https://www.geeksforgeeks.org/electrical-engineering-core-3/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electrical%20Engineering%20Core%203%20Electrical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 8,
+    "subject": "Electrical Engineering Core 4",
+    "note_url": "https://www.geeksforgeeks.org/electrical-engineering-core-4/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electrical%20Engineering%20Core%204%20Electrical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electrical Engineering",
+    "semester": 8,
+    "subject": "Electrical Engineering Core 5",
+    "note_url": "https://www.geeksforgeeks.org/electrical-engineering-core-5/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electrical%20Engineering%20Core%205%20Electrical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 1,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 1,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 1,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 1,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 1,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 2,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 2,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 2,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 2,
+    "subject": "Electronics & Communication Engineering Core 1",
+    "note_url": "https://www.geeksforgeeks.org/electronics-&-communication-engineering-core-1/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electronics%20%26%20Communication%20Engineering%20Core%201%20Electronics%20%26%20Communication%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 2,
+    "subject": "Electronics & Communication Engineering Core 2",
+    "note_url": "https://www.geeksforgeeks.org/electronics-&-communication-engineering-core-2/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electronics%20%26%20Communication%20Engineering%20Core%202%20Electronics%20%26%20Communication%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 3,
+    "subject": "Electronics & Communication Engineering Core 1",
+    "note_url": "https://www.geeksforgeeks.org/electronics-&-communication-engineering-core-1/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electronics%20%26%20Communication%20Engineering%20Core%201%20Electronics%20%26%20Communication%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 3,
+    "subject": "Electronics & Communication Engineering Core 2",
+    "note_url": "https://www.geeksforgeeks.org/electronics-&-communication-engineering-core-2/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electronics%20%26%20Communication%20Engineering%20Core%202%20Electronics%20%26%20Communication%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 3,
+    "subject": "Electronics & Communication Engineering Core 3",
+    "note_url": "https://www.geeksforgeeks.org/electronics-&-communication-engineering-core-3/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electronics%20%26%20Communication%20Engineering%20Core%203%20Electronics%20%26%20Communication%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 3,
+    "subject": "Electronics & Communication Engineering Core 4",
+    "note_url": "https://www.geeksforgeeks.org/electronics-&-communication-engineering-core-4/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electronics%20%26%20Communication%20Engineering%20Core%204%20Electronics%20%26%20Communication%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 3,
+    "subject": "Electronics & Communication Engineering Core 5",
+    "note_url": "https://www.geeksforgeeks.org/electronics-&-communication-engineering-core-5/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electronics%20%26%20Communication%20Engineering%20Core%205%20Electronics%20%26%20Communication%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 4,
+    "subject": "Electronics & Communication Engineering Core 4",
+    "note_url": "https://www.geeksforgeeks.org/electronics-&-communication-engineering-core-4/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electronics%20%26%20Communication%20Engineering%20Core%204%20Electronics%20%26%20Communication%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 4,
+    "subject": "Electronics & Communication Engineering Core 5",
+    "note_url": "https://www.geeksforgeeks.org/electronics-&-communication-engineering-core-5/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electronics%20%26%20Communication%20Engineering%20Core%205%20Electronics%20%26%20Communication%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 4,
+    "subject": "Electronics & Communication Engineering Core 6",
+    "note_url": "https://www.geeksforgeeks.org/electronics-&-communication-engineering-core-6/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electronics%20%26%20Communication%20Engineering%20Core%206%20Electronics%20%26%20Communication%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 4,
+    "subject": "Electronics & Communication Engineering Core 7",
+    "note_url": "https://www.geeksforgeeks.org/electronics-&-communication-engineering-core-7/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electronics%20%26%20Communication%20Engineering%20Core%207%20Electronics%20%26%20Communication%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 4,
+    "subject": "Electronics & Communication Engineering Core 8",
+    "note_url": "https://www.geeksforgeeks.org/electronics-&-communication-engineering-core-8/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electronics%20%26%20Communication%20Engineering%20Core%208%20Electronics%20%26%20Communication%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 5,
+    "subject": "Electronics & Communication Engineering Core 7",
+    "note_url": "https://www.geeksforgeeks.org/electronics-&-communication-engineering-core-7/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electronics%20%26%20Communication%20Engineering%20Core%207%20Electronics%20%26%20Communication%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 5,
+    "subject": "Electronics & Communication Engineering Core 8",
+    "note_url": "https://www.geeksforgeeks.org/electronics-&-communication-engineering-core-8/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electronics%20%26%20Communication%20Engineering%20Core%208%20Electronics%20%26%20Communication%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 5,
+    "subject": "Electronics & Communication Engineering Core 9",
+    "note_url": "https://www.geeksforgeeks.org/electronics-&-communication-engineering-core-9/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electronics%20%26%20Communication%20Engineering%20Core%209%20Electronics%20%26%20Communication%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 5,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 5,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 6,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 6,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 6,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 6,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 6,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 7,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 7,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 7,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 7,
+    "subject": "Electronics & Communication Engineering Core 1",
+    "note_url": "https://www.geeksforgeeks.org/electronics-&-communication-engineering-core-1/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electronics%20%26%20Communication%20Engineering%20Core%201%20Electronics%20%26%20Communication%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 7,
+    "subject": "Electronics & Communication Engineering Core 2",
+    "note_url": "https://www.geeksforgeeks.org/electronics-&-communication-engineering-core-2/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electronics%20%26%20Communication%20Engineering%20Core%202%20Electronics%20%26%20Communication%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 8,
+    "subject": "Electronics & Communication Engineering Core 1",
+    "note_url": "https://www.geeksforgeeks.org/electronics-&-communication-engineering-core-1/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electronics%20%26%20Communication%20Engineering%20Core%201%20Electronics%20%26%20Communication%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 8,
+    "subject": "Electronics & Communication Engineering Core 2",
+    "note_url": "https://www.geeksforgeeks.org/electronics-&-communication-engineering-core-2/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electronics%20%26%20Communication%20Engineering%20Core%202%20Electronics%20%26%20Communication%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 8,
+    "subject": "Electronics & Communication Engineering Core 3",
+    "note_url": "https://www.geeksforgeeks.org/electronics-&-communication-engineering-core-3/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electronics%20%26%20Communication%20Engineering%20Core%203%20Electronics%20%26%20Communication%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 8,
+    "subject": "Electronics & Communication Engineering Core 4",
+    "note_url": "https://www.geeksforgeeks.org/electronics-&-communication-engineering-core-4/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electronics%20%26%20Communication%20Engineering%20Core%204%20Electronics%20%26%20Communication%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Electronics & Communication Engineering",
+    "semester": 8,
+    "subject": "Electronics & Communication Engineering Core 5",
+    "note_url": "https://www.geeksforgeeks.org/electronics-&-communication-engineering-core-5/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Electronics%20%26%20Communication%20Engineering%20Core%205%20Electronics%20%26%20Communication%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 1,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 1,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 1,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 1,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 1,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 2,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 2,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 2,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 2,
+    "subject": "Civil Engineering Core 1",
+    "note_url": "https://www.geeksforgeeks.org/civil-engineering-core-1/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Civil%20Engineering%20Core%201%20Civil%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 2,
+    "subject": "Civil Engineering Core 2",
+    "note_url": "https://www.geeksforgeeks.org/civil-engineering-core-2/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Civil%20Engineering%20Core%202%20Civil%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 3,
+    "subject": "Civil Engineering Core 1",
+    "note_url": "https://www.geeksforgeeks.org/civil-engineering-core-1/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Civil%20Engineering%20Core%201%20Civil%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 3,
+    "subject": "Civil Engineering Core 2",
+    "note_url": "https://www.geeksforgeeks.org/civil-engineering-core-2/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Civil%20Engineering%20Core%202%20Civil%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 3,
+    "subject": "Civil Engineering Core 3",
+    "note_url": "https://www.geeksforgeeks.org/civil-engineering-core-3/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Civil%20Engineering%20Core%203%20Civil%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 3,
+    "subject": "Civil Engineering Core 4",
+    "note_url": "https://www.geeksforgeeks.org/civil-engineering-core-4/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Civil%20Engineering%20Core%204%20Civil%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 3,
+    "subject": "Civil Engineering Core 5",
+    "note_url": "https://www.geeksforgeeks.org/civil-engineering-core-5/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Civil%20Engineering%20Core%205%20Civil%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 4,
+    "subject": "Civil Engineering Core 4",
+    "note_url": "https://www.geeksforgeeks.org/civil-engineering-core-4/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Civil%20Engineering%20Core%204%20Civil%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 4,
+    "subject": "Civil Engineering Core 5",
+    "note_url": "https://www.geeksforgeeks.org/civil-engineering-core-5/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Civil%20Engineering%20Core%205%20Civil%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 4,
+    "subject": "Civil Engineering Core 6",
+    "note_url": "https://www.geeksforgeeks.org/civil-engineering-core-6/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Civil%20Engineering%20Core%206%20Civil%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 4,
+    "subject": "Civil Engineering Core 7",
+    "note_url": "https://www.geeksforgeeks.org/civil-engineering-core-7/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Civil%20Engineering%20Core%207%20Civil%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 4,
+    "subject": "Civil Engineering Core 8",
+    "note_url": "https://www.geeksforgeeks.org/civil-engineering-core-8/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Civil%20Engineering%20Core%208%20Civil%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 5,
+    "subject": "Civil Engineering Core 7",
+    "note_url": "https://www.geeksforgeeks.org/civil-engineering-core-7/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Civil%20Engineering%20Core%207%20Civil%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 5,
+    "subject": "Civil Engineering Core 8",
+    "note_url": "https://www.geeksforgeeks.org/civil-engineering-core-8/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Civil%20Engineering%20Core%208%20Civil%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 5,
+    "subject": "Civil Engineering Core 9",
+    "note_url": "https://www.geeksforgeeks.org/civil-engineering-core-9/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Civil%20Engineering%20Core%209%20Civil%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 5,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 5,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 6,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 6,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 6,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 6,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 6,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 7,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 7,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 7,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 7,
+    "subject": "Civil Engineering Core 1",
+    "note_url": "https://www.geeksforgeeks.org/civil-engineering-core-1/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Civil%20Engineering%20Core%201%20Civil%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 7,
+    "subject": "Civil Engineering Core 2",
+    "note_url": "https://www.geeksforgeeks.org/civil-engineering-core-2/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Civil%20Engineering%20Core%202%20Civil%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 8,
+    "subject": "Civil Engineering Core 1",
+    "note_url": "https://www.geeksforgeeks.org/civil-engineering-core-1/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Civil%20Engineering%20Core%201%20Civil%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 8,
+    "subject": "Civil Engineering Core 2",
+    "note_url": "https://www.geeksforgeeks.org/civil-engineering-core-2/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Civil%20Engineering%20Core%202%20Civil%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 8,
+    "subject": "Civil Engineering Core 3",
+    "note_url": "https://www.geeksforgeeks.org/civil-engineering-core-3/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Civil%20Engineering%20Core%203%20Civil%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 8,
+    "subject": "Civil Engineering Core 4",
+    "note_url": "https://www.geeksforgeeks.org/civil-engineering-core-4/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Civil%20Engineering%20Core%204%20Civil%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Civil Engineering",
+    "semester": 8,
+    "subject": "Civil Engineering Core 5",
+    "note_url": "https://www.geeksforgeeks.org/civil-engineering-core-5/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Civil%20Engineering%20Core%205%20Civil%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 1,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 1,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 1,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 1,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 1,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 2,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 2,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 2,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 2,
+    "subject": "Chemical Engineering Core 1",
+    "note_url": "https://www.geeksforgeeks.org/chemical-engineering-core-1/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Chemical%20Engineering%20Core%201%20Chemical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 2,
+    "subject": "Chemical Engineering Core 2",
+    "note_url": "https://www.geeksforgeeks.org/chemical-engineering-core-2/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Chemical%20Engineering%20Core%202%20Chemical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 3,
+    "subject": "Chemical Engineering Core 1",
+    "note_url": "https://www.geeksforgeeks.org/chemical-engineering-core-1/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Chemical%20Engineering%20Core%201%20Chemical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 3,
+    "subject": "Chemical Engineering Core 2",
+    "note_url": "https://www.geeksforgeeks.org/chemical-engineering-core-2/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Chemical%20Engineering%20Core%202%20Chemical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 3,
+    "subject": "Chemical Engineering Core 3",
+    "note_url": "https://www.geeksforgeeks.org/chemical-engineering-core-3/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Chemical%20Engineering%20Core%203%20Chemical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 3,
+    "subject": "Chemical Engineering Core 4",
+    "note_url": "https://www.geeksforgeeks.org/chemical-engineering-core-4/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Chemical%20Engineering%20Core%204%20Chemical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 3,
+    "subject": "Chemical Engineering Core 5",
+    "note_url": "https://www.geeksforgeeks.org/chemical-engineering-core-5/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Chemical%20Engineering%20Core%205%20Chemical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 4,
+    "subject": "Chemical Engineering Core 4",
+    "note_url": "https://www.geeksforgeeks.org/chemical-engineering-core-4/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Chemical%20Engineering%20Core%204%20Chemical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 4,
+    "subject": "Chemical Engineering Core 5",
+    "note_url": "https://www.geeksforgeeks.org/chemical-engineering-core-5/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Chemical%20Engineering%20Core%205%20Chemical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 4,
+    "subject": "Chemical Engineering Core 6",
+    "note_url": "https://www.geeksforgeeks.org/chemical-engineering-core-6/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Chemical%20Engineering%20Core%206%20Chemical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 4,
+    "subject": "Chemical Engineering Core 7",
+    "note_url": "https://www.geeksforgeeks.org/chemical-engineering-core-7/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Chemical%20Engineering%20Core%207%20Chemical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 4,
+    "subject": "Chemical Engineering Core 8",
+    "note_url": "https://www.geeksforgeeks.org/chemical-engineering-core-8/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Chemical%20Engineering%20Core%208%20Chemical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 5,
+    "subject": "Chemical Engineering Core 7",
+    "note_url": "https://www.geeksforgeeks.org/chemical-engineering-core-7/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Chemical%20Engineering%20Core%207%20Chemical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 5,
+    "subject": "Chemical Engineering Core 8",
+    "note_url": "https://www.geeksforgeeks.org/chemical-engineering-core-8/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Chemical%20Engineering%20Core%208%20Chemical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 5,
+    "subject": "Chemical Engineering Core 9",
+    "note_url": "https://www.geeksforgeeks.org/chemical-engineering-core-9/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Chemical%20Engineering%20Core%209%20Chemical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 5,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 5,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 6,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 6,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 6,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 6,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 6,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 7,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 7,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 7,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 7,
+    "subject": "Chemical Engineering Core 1",
+    "note_url": "https://www.geeksforgeeks.org/chemical-engineering-core-1/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Chemical%20Engineering%20Core%201%20Chemical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 7,
+    "subject": "Chemical Engineering Core 2",
+    "note_url": "https://www.geeksforgeeks.org/chemical-engineering-core-2/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Chemical%20Engineering%20Core%202%20Chemical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 8,
+    "subject": "Chemical Engineering Core 1",
+    "note_url": "https://www.geeksforgeeks.org/chemical-engineering-core-1/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Chemical%20Engineering%20Core%201%20Chemical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 8,
+    "subject": "Chemical Engineering Core 2",
+    "note_url": "https://www.geeksforgeeks.org/chemical-engineering-core-2/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Chemical%20Engineering%20Core%202%20Chemical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 8,
+    "subject": "Chemical Engineering Core 3",
+    "note_url": "https://www.geeksforgeeks.org/chemical-engineering-core-3/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Chemical%20Engineering%20Core%203%20Chemical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 8,
+    "subject": "Chemical Engineering Core 4",
+    "note_url": "https://www.geeksforgeeks.org/chemical-engineering-core-4/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Chemical%20Engineering%20Core%204%20Chemical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Chemical Engineering",
+    "semester": 8,
+    "subject": "Chemical Engineering Core 5",
+    "note_url": "https://www.geeksforgeeks.org/chemical-engineering-core-5/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Chemical%20Engineering%20Core%205%20Chemical%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 1,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 1,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 1,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 1,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 1,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 2,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 2,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 2,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 2,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 2,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 3,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 3,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 3,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 3,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 3,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 4,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 4,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 4,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 4,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 4,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 5,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 5,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 5,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 5,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 5,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 6,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 6,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 6,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 6,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 6,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 7,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 7,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 7,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 7,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 7,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 8,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 8,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 8,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 8,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Biotechnology",
+    "semester": 8,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 1,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 1,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 1,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 1,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 1,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 2,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 2,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 2,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 2,
+    "subject": "Automobile Engineering Core 1",
+    "note_url": "https://www.geeksforgeeks.org/automobile-engineering-core-1/",
+    "video_url": "https://www.youtube.com/embed/fRBpZ0cSCLI"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 2,
+    "subject": "Automobile Engineering Core 2",
+    "note_url": "https://www.geeksforgeeks.org/automobile-engineering-core-2/",
+    "video_url": "https://www.youtube.com/embed/fRBpZ0cSCLI"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 3,
+    "subject": "Automobile Engineering Core 1",
+    "note_url": "https://www.geeksforgeeks.org/automobile-engineering-core-1/",
+    "video_url": "https://www.youtube.com/embed/fRBpZ0cSCLI"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 3,
+    "subject": "Automobile Engineering Core 2",
+    "note_url": "https://www.geeksforgeeks.org/automobile-engineering-core-2/",
+    "video_url": "https://www.youtube.com/embed/fRBpZ0cSCLI"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 3,
+    "subject": "Automobile Engineering Core 3",
+    "note_url": "https://www.geeksforgeeks.org/automobile-engineering-core-3/",
+    "video_url": "https://www.youtube.com/embed/fRBpZ0cSCLI"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 3,
+    "subject": "Automobile Engineering Core 4",
+    "note_url": "https://www.geeksforgeeks.org/automobile-engineering-core-4/",
+    "video_url": "https://www.youtube.com/embed/fRBpZ0cSCLI"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 3,
+    "subject": "Automobile Engineering Core 5",
+    "note_url": "https://www.geeksforgeeks.org/automobile-engineering-core-5/",
+    "video_url": "https://www.youtube.com/embed/fRBpZ0cSCLI"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 4,
+    "subject": "Automobile Engineering Core 4",
+    "note_url": "https://www.geeksforgeeks.org/automobile-engineering-core-4/",
+    "video_url": "https://www.youtube.com/embed/fRBpZ0cSCLI"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 4,
+    "subject": "Automobile Engineering Core 5",
+    "note_url": "https://www.geeksforgeeks.org/automobile-engineering-core-5/",
+    "video_url": "https://www.youtube.com/embed/fRBpZ0cSCLI"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 4,
+    "subject": "Automobile Engineering Core 6",
+    "note_url": "https://www.geeksforgeeks.org/automobile-engineering-core-6/",
+    "video_url": "https://www.youtube.com/embed/fRBpZ0cSCLI"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 4,
+    "subject": "Automobile Engineering Core 7",
+    "note_url": "https://www.geeksforgeeks.org/automobile-engineering-core-7/",
+    "video_url": "https://www.youtube.com/embed/fRBpZ0cSCLI"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 4,
+    "subject": "Automobile Engineering Core 8",
+    "note_url": "https://www.geeksforgeeks.org/automobile-engineering-core-8/",
+    "video_url": "https://www.youtube.com/embed/fRBpZ0cSCLI"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 5,
+    "subject": "Automobile Engineering Core 7",
+    "note_url": "https://www.geeksforgeeks.org/automobile-engineering-core-7/",
+    "video_url": "https://www.youtube.com/embed/fRBpZ0cSCLI"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 5,
+    "subject": "Automobile Engineering Core 8",
+    "note_url": "https://www.geeksforgeeks.org/automobile-engineering-core-8/",
+    "video_url": "https://www.youtube.com/embed/fRBpZ0cSCLI"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 5,
+    "subject": "Automobile Engineering Core 9",
+    "note_url": "https://www.geeksforgeeks.org/automobile-engineering-core-9/",
+    "video_url": "https://www.youtube.com/embed/fRBpZ0cSCLI"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 5,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 5,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 6,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 6,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 6,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 6,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 6,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 7,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 7,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 7,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 7,
+    "subject": "Automobile Engineering Core 1",
+    "note_url": "https://www.geeksforgeeks.org/automobile-engineering-core-1/",
+    "video_url": "https://www.youtube.com/embed/fRBpZ0cSCLI"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 7,
+    "subject": "Automobile Engineering Core 2",
+    "note_url": "https://www.geeksforgeeks.org/automobile-engineering-core-2/",
+    "video_url": "https://www.youtube.com/embed/fRBpZ0cSCLI"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 8,
+    "subject": "Automobile Engineering Core 1",
+    "note_url": "https://www.geeksforgeeks.org/automobile-engineering-core-1/",
+    "video_url": "https://www.youtube.com/embed/fRBpZ0cSCLI"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 8,
+    "subject": "Automobile Engineering Core 2",
+    "note_url": "https://www.geeksforgeeks.org/automobile-engineering-core-2/",
+    "video_url": "https://www.youtube.com/embed/fRBpZ0cSCLI"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 8,
+    "subject": "Automobile Engineering Core 3",
+    "note_url": "https://www.geeksforgeeks.org/automobile-engineering-core-3/",
+    "video_url": "https://www.youtube.com/embed/fRBpZ0cSCLI"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 8,
+    "subject": "Automobile Engineering Core 4",
+    "note_url": "https://www.geeksforgeeks.org/automobile-engineering-core-4/",
+    "video_url": "https://www.youtube.com/embed/fRBpZ0cSCLI"
+  },
+  {
+    "branch": "Automobile Engineering",
+    "semester": 8,
+    "subject": "Automobile Engineering Core 5",
+    "note_url": "https://www.geeksforgeeks.org/automobile-engineering-core-5/",
+    "video_url": "https://www.youtube.com/embed/fRBpZ0cSCLI"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 1,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 1,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 1,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 1,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 1,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 2,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 2,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 2,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 2,
+    "subject": "Aerospace Engineering Core 1",
+    "note_url": "https://www.geeksforgeeks.org/aerospace-engineering-core-1/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Aerospace%20Engineering%20Core%201%20Aerospace%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 2,
+    "subject": "Aerospace Engineering Core 2",
+    "note_url": "https://www.geeksforgeeks.org/aerospace-engineering-core-2/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Aerospace%20Engineering%20Core%202%20Aerospace%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 3,
+    "subject": "Aerospace Engineering Core 1",
+    "note_url": "https://www.geeksforgeeks.org/aerospace-engineering-core-1/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Aerospace%20Engineering%20Core%201%20Aerospace%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 3,
+    "subject": "Aerospace Engineering Core 2",
+    "note_url": "https://www.geeksforgeeks.org/aerospace-engineering-core-2/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Aerospace%20Engineering%20Core%202%20Aerospace%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 3,
+    "subject": "Aerospace Engineering Core 3",
+    "note_url": "https://www.geeksforgeeks.org/aerospace-engineering-core-3/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Aerospace%20Engineering%20Core%203%20Aerospace%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 3,
+    "subject": "Aerospace Engineering Core 4",
+    "note_url": "https://www.geeksforgeeks.org/aerospace-engineering-core-4/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Aerospace%20Engineering%20Core%204%20Aerospace%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 3,
+    "subject": "Aerospace Engineering Core 5",
+    "note_url": "https://www.geeksforgeeks.org/aerospace-engineering-core-5/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Aerospace%20Engineering%20Core%205%20Aerospace%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 4,
+    "subject": "Aerospace Engineering Core 4",
+    "note_url": "https://www.geeksforgeeks.org/aerospace-engineering-core-4/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Aerospace%20Engineering%20Core%204%20Aerospace%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 4,
+    "subject": "Aerospace Engineering Core 5",
+    "note_url": "https://www.geeksforgeeks.org/aerospace-engineering-core-5/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Aerospace%20Engineering%20Core%205%20Aerospace%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 4,
+    "subject": "Aerospace Engineering Core 6",
+    "note_url": "https://www.geeksforgeeks.org/aerospace-engineering-core-6/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Aerospace%20Engineering%20Core%206%20Aerospace%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 4,
+    "subject": "Aerospace Engineering Core 7",
+    "note_url": "https://www.geeksforgeeks.org/aerospace-engineering-core-7/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Aerospace%20Engineering%20Core%207%20Aerospace%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 4,
+    "subject": "Aerospace Engineering Core 8",
+    "note_url": "https://www.geeksforgeeks.org/aerospace-engineering-core-8/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Aerospace%20Engineering%20Core%208%20Aerospace%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 5,
+    "subject": "Aerospace Engineering Core 7",
+    "note_url": "https://www.geeksforgeeks.org/aerospace-engineering-core-7/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Aerospace%20Engineering%20Core%207%20Aerospace%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 5,
+    "subject": "Aerospace Engineering Core 8",
+    "note_url": "https://www.geeksforgeeks.org/aerospace-engineering-core-8/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Aerospace%20Engineering%20Core%208%20Aerospace%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 5,
+    "subject": "Aerospace Engineering Core 9",
+    "note_url": "https://www.geeksforgeeks.org/aerospace-engineering-core-9/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Aerospace%20Engineering%20Core%209%20Aerospace%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 5,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 5,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 6,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 6,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 6,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 6,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 6,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 7,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 7,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 7,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 7,
+    "subject": "Aerospace Engineering Core 1",
+    "note_url": "https://www.geeksforgeeks.org/aerospace-engineering-core-1/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Aerospace%20Engineering%20Core%201%20Aerospace%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 7,
+    "subject": "Aerospace Engineering Core 2",
+    "note_url": "https://www.geeksforgeeks.org/aerospace-engineering-core-2/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Aerospace%20Engineering%20Core%202%20Aerospace%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 8,
+    "subject": "Aerospace Engineering Core 1",
+    "note_url": "https://www.geeksforgeeks.org/aerospace-engineering-core-1/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Aerospace%20Engineering%20Core%201%20Aerospace%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 8,
+    "subject": "Aerospace Engineering Core 2",
+    "note_url": "https://www.geeksforgeeks.org/aerospace-engineering-core-2/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Aerospace%20Engineering%20Core%202%20Aerospace%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 8,
+    "subject": "Aerospace Engineering Core 3",
+    "note_url": "https://www.geeksforgeeks.org/aerospace-engineering-core-3/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Aerospace%20Engineering%20Core%203%20Aerospace%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 8,
+    "subject": "Aerospace Engineering Core 4",
+    "note_url": "https://www.geeksforgeeks.org/aerospace-engineering-core-4/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Aerospace%20Engineering%20Core%204%20Aerospace%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Aerospace Engineering",
+    "semester": 8,
+    "subject": "Aerospace Engineering Core 5",
+    "note_url": "https://www.geeksforgeeks.org/aerospace-engineering-core-5/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Aerospace%20Engineering%20Core%205%20Aerospace%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 1,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 1,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 1,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 1,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 1,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 2,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 2,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 2,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 2,
+    "subject": "Instrumentation Engineering Core 1",
+    "note_url": "https://www.geeksforgeeks.org/instrumentation-engineering-core-1/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Instrumentation%20Engineering%20Core%201%20Instrumentation%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 2,
+    "subject": "Instrumentation Engineering Core 2",
+    "note_url": "https://www.geeksforgeeks.org/instrumentation-engineering-core-2/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Instrumentation%20Engineering%20Core%202%20Instrumentation%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 3,
+    "subject": "Instrumentation Engineering Core 1",
+    "note_url": "https://www.geeksforgeeks.org/instrumentation-engineering-core-1/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Instrumentation%20Engineering%20Core%201%20Instrumentation%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 3,
+    "subject": "Instrumentation Engineering Core 2",
+    "note_url": "https://www.geeksforgeeks.org/instrumentation-engineering-core-2/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Instrumentation%20Engineering%20Core%202%20Instrumentation%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 3,
+    "subject": "Instrumentation Engineering Core 3",
+    "note_url": "https://www.geeksforgeeks.org/instrumentation-engineering-core-3/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Instrumentation%20Engineering%20Core%203%20Instrumentation%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 3,
+    "subject": "Instrumentation Engineering Core 4",
+    "note_url": "https://www.geeksforgeeks.org/instrumentation-engineering-core-4/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Instrumentation%20Engineering%20Core%204%20Instrumentation%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 3,
+    "subject": "Instrumentation Engineering Core 5",
+    "note_url": "https://www.geeksforgeeks.org/instrumentation-engineering-core-5/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Instrumentation%20Engineering%20Core%205%20Instrumentation%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 4,
+    "subject": "Instrumentation Engineering Core 4",
+    "note_url": "https://www.geeksforgeeks.org/instrumentation-engineering-core-4/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Instrumentation%20Engineering%20Core%204%20Instrumentation%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 4,
+    "subject": "Instrumentation Engineering Core 5",
+    "note_url": "https://www.geeksforgeeks.org/instrumentation-engineering-core-5/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Instrumentation%20Engineering%20Core%205%20Instrumentation%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 4,
+    "subject": "Instrumentation Engineering Core 6",
+    "note_url": "https://www.geeksforgeeks.org/instrumentation-engineering-core-6/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Instrumentation%20Engineering%20Core%206%20Instrumentation%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 4,
+    "subject": "Instrumentation Engineering Core 7",
+    "note_url": "https://www.geeksforgeeks.org/instrumentation-engineering-core-7/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Instrumentation%20Engineering%20Core%207%20Instrumentation%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 4,
+    "subject": "Instrumentation Engineering Core 8",
+    "note_url": "https://www.geeksforgeeks.org/instrumentation-engineering-core-8/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Instrumentation%20Engineering%20Core%208%20Instrumentation%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 5,
+    "subject": "Instrumentation Engineering Core 7",
+    "note_url": "https://www.geeksforgeeks.org/instrumentation-engineering-core-7/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Instrumentation%20Engineering%20Core%207%20Instrumentation%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 5,
+    "subject": "Instrumentation Engineering Core 8",
+    "note_url": "https://www.geeksforgeeks.org/instrumentation-engineering-core-8/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Instrumentation%20Engineering%20Core%208%20Instrumentation%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 5,
+    "subject": "Instrumentation Engineering Core 9",
+    "note_url": "https://www.geeksforgeeks.org/instrumentation-engineering-core-9/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Instrumentation%20Engineering%20Core%209%20Instrumentation%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 5,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 5,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 6,
+    "subject": "Engineering Mathematics-I",
+    "note_url": "https://www.geeksforgeeks.org/engineering-mathematics-i/",
+    "video_url": "https://www.youtube.com/embed/LwCRRUa8yTU"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 6,
+    "subject": "Engineering Physics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-physics/",
+    "video_url": "https://www.youtube.com/embed/ZM8ECpBuQYE"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 6,
+    "subject": "Engineering Chemistry",
+    "note_url": "https://www.geeksforgeeks.org/engineering-chemistry/",
+    "video_url": "https://www.youtube.com/embed/bka20Q9TN6M"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 6,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 6,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 7,
+    "subject": "Communication Skills",
+    "note_url": "https://www.geeksforgeeks.org/communication-skills/",
+    "video_url": "https://www.youtube.com/embed/HAnw168huqA"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 7,
+    "subject": "Environmental Science",
+    "note_url": "https://www.geeksforgeeks.org/environmental-science/",
+    "video_url": "https://www.youtube.com/embed/OfV3VzpPMGI"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 7,
+    "subject": "Engineering Graphics",
+    "note_url": "https://www.geeksforgeeks.org/engineering-graphics/",
+    "video_url": "https://www.youtube.com/embed/1Cov2R0L3JY"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 7,
+    "subject": "Instrumentation Engineering Core 1",
+    "note_url": "https://www.geeksforgeeks.org/instrumentation-engineering-core-1/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Instrumentation%20Engineering%20Core%201%20Instrumentation%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 7,
+    "subject": "Instrumentation Engineering Core 2",
+    "note_url": "https://www.geeksforgeeks.org/instrumentation-engineering-core-2/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Instrumentation%20Engineering%20Core%202%20Instrumentation%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 8,
+    "subject": "Instrumentation Engineering Core 1",
+    "note_url": "https://www.geeksforgeeks.org/instrumentation-engineering-core-1/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Instrumentation%20Engineering%20Core%201%20Instrumentation%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 8,
+    "subject": "Instrumentation Engineering Core 2",
+    "note_url": "https://www.geeksforgeeks.org/instrumentation-engineering-core-2/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Instrumentation%20Engineering%20Core%202%20Instrumentation%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 8,
+    "subject": "Instrumentation Engineering Core 3",
+    "note_url": "https://www.geeksforgeeks.org/instrumentation-engineering-core-3/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Instrumentation%20Engineering%20Core%203%20Instrumentation%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 8,
+    "subject": "Instrumentation Engineering Core 4",
+    "note_url": "https://www.geeksforgeeks.org/instrumentation-engineering-core-4/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Instrumentation%20Engineering%20Core%204%20Instrumentation%20Engineering%20engineering%20tutorial"
+  },
+  {
+    "branch": "Instrumentation Engineering",
+    "semester": 8,
+    "subject": "Instrumentation Engineering Core 5",
+    "note_url": "https://www.geeksforgeeks.org/instrumentation-engineering-core-5/",
+    "video_url": "https://www.youtube.com/embed?listType=search&list=Instrumentation%20Engineering%20Core%205%20Instrumentation%20Engineering%20engineering%20tutorial"
+  }
+]

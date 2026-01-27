@@ -1,0 +1,14 @@
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - SECRET_KEY=${SECRET_KEY:-your-secret-key}
+      - FLASK_DEBUG=False
+    volumes:
+      - db_data:/app/instance
+    restart: unless-stopped
+
+volumes:
+  db_data:
