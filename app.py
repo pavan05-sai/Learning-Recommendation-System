@@ -11,9 +11,11 @@ import os
 import json
 
 app = Flask(__name__)
-app.secret_key = os.environ.get('SECRET_KEY', os.urandom(24).hex())
+app.secret_key = os.urandom(24)
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "learning_ai.db")
+# Use absolute path for SQLite database
+BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+DB_PATH = os.path.join(BASE_DIR, "learning_ai.db")
 
 def get_db_connection():
     conn = sqlite3.connect(DB_PATH)
@@ -86,7 +88,7 @@ def dashboard():
     conn.close()
     
     # Load Domain Roadmap
-    roadmap_path = os.path.join(os.path.dirname(__file__), 'data', 'domain_roadmaps.json')
+    roadmap_path = os.path.join(BASE_DIR, 'data', 'domain_roadmaps.json')
     domain_roadmap = []
     if os.path.exists(roadmap_path):
         import json
@@ -275,38 +277,23 @@ def view_resource():
         (subject_name, branch, semester)
     ).fetchone()
     conn.close()
-    
-    # Import urllib for URL encoding
-    from urllib.parse import quote_plus
-    
-    is_embeddable = True  # Flag to check if we can embed the URL
-    
+
     if not row:
         # Fallback to a search if not found in our seed data
         if res_type == 'video':
-            # Use YouTube search results page (not embed - that's broken)
-            search_query = quote_plus(f"{subject_name} tutorial")
-            embed_url = f"https://www.youtube.com/results?search_query={search_query}"
-            is_embeddable = False  # YouTube search results can't be embedded
+            embed_url = f"https://www.youtube.com/embed?listType=search&list={subject_name}+tutorial"
         else:
             embed_url = f"https://www.bing.com/search?q={subject_name}+notes+pdf"
-            is_embeddable = False
     else:
         embed_url = row['video_url'] if res_type == 'video' else row['note_url']
-        # Check if the stored URL uses the broken embed format
-        if res_type == 'video' and 'listType=search' in embed_url:
-            # Convert broken embed URL to working search results URL
-            search_query = quote_plus(f"{subject_name} tutorial")
-            embed_url = f"https://www.youtube.com/results?search_query={search_query}"
-            is_embeddable = False
 
-    return render_template('viewer.html', subject=subject_name, res_type=res_type, embed_url=embed_url, is_embeddable=is_embeddable)
+    return render_template('viewer.html', subject=subject_name, res_type=res_type, embed_url=embed_url)
 
 if __name__ == '__main__':
     # Ensure DB exists
     if not os.path.exists(DB_PATH):
         from db_init import init_db
         init_db()
-    debug_mode = os.environ.get('FLASK_DEBUG', 'False').lower() == 'true'
-    app.run(debug=debug_mode, host='0.0.0.0', port=int(os.environ.get('PORT', 5000)))
-
+    # Bind to 0.0.0.0 and use PORT environment variable if available
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host='0.0.0.0', port=port, debug=False)
