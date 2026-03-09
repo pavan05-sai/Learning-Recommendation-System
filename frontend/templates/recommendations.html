@@ -1,0 +1,263 @@
+{% extends 'base.html' %}
+{% block title %}Recommendations - LearningAI{% endblock %}
+{% block content %}
+<div class="recommendations">
+    <h2>🤖 AI-Powered Recommendations</h2>
+
+    {% if recommendations and recommendations.subjects %}
+
+    {% if recommendations.overall_advice %}
+    <div class="ai-advice-card">
+        <div class="ai-badge">🧠 Grok AI Analysis</div>
+        <p>{{ recommendations.overall_advice }}</p>
+    </div>
+    {% endif %}
+
+    {% for subject, data in recommendations.subjects.items() %}
+    <div
+        class="recommendation-card {% if data.level == 'weak' %}weak{% elif data.level == 'intermediate' %}intermediate{% else %}strong{% endif %}">
+        <div class="rec-header">
+            <h3>{{ subject }}</h3>
+            <span class="level-badge {{ data.level }}">
+                {% if data.level == 'weak' %}⚠️{% elif data.level == 'intermediate' %}📈{% else %}🌟{% endif %}
+                {{ data.level|capitalize }}
+            </span>
+        </div>
+
+        {% if data.score is defined %}
+        <div class="score-bar-wrap">
+            <div class="score-label">Score: {{ data.score }}/100</div>
+            <div class="score-bar">
+                <div class="score-fill {{ data.level }}" style="width: {{ data.score }}%"></div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if data.advice %}
+        <div class="advice-section">
+            <h4>💡 AI Advice</h4>
+            <p>{{ data.advice }}</p>
+        </div>
+        {% endif %}
+
+        {% if data.study_tips %}
+        <div class="tips-section">
+            <h4>📝 Study Tips</h4>
+            <ul>
+                {% for tip in data.study_tips %}
+                <li>{{ tip }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        {% if data.recommended_topics %}
+        <div class="topics-section">
+            <h4>📚 Focus Topics</h4>
+            <div class="topic-tags">
+                {% for topic in data.recommended_topics %}
+                <span class="topic-tag">{{ topic }}</span>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="rec-actions">
+            <a href="{{ url_for('view_resource', subject=subject) }}" class="btn-primary">📄 View Resources</a>
+        </div>
+    </div>
+    {% endfor %}
+
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">📊</div>
+        <h3>No Recommendations Yet</h3>
+        <p>Complete some quizzes first, then come back for AI-powered personalized learning recommendations!</p>
+        <a href="{{ url_for('dashboard') }}" class="btn-primary">Go to Dashboard</a>
+    </div>
+    {% endif %}
+
+    <a href="{{ url_for('dashboard') }}" class="btn-secondary" style="margin-top: 2rem; display: inline-block;">← Back
+        to Dashboard</a>
+</div>
+
+<style>
+    .recommendations {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .ai-advice-card {
+        background: linear-gradient(135deg, rgba(14, 165, 233, 0.15), rgba(99, 102, 241, 0.15));
+        border: 1px solid rgba(14, 165, 233, 0.3);
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        position: relative;
+    }
+
+    .ai-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, var(--color-primary), #6366f1);
+        color: #fff;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-bottom: 0.8rem;
+    }
+
+    .ai-advice-card p {
+        color: #cbd5e1;
+        line-height: 1.7;
+        font-size: 1.05rem;
+    }
+
+    .rec-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+
+    .level-badge {
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+
+    .level-badge.weak {
+        background: rgba(239, 68, 68, 0.2);
+        color: #fca5a5;
+    }
+
+    .level-badge.intermediate {
+        background: rgba(245, 158, 11, 0.2);
+        color: #fcd34d;
+    }
+
+    .level-badge.strong {
+        background: rgba(16, 185, 129, 0.2);
+        color: #6ee7b7;
+    }
+
+    .score-bar-wrap {
+        margin-bottom: 1rem;
+    }
+
+    .score-label {
+        font-size: 0.9rem;
+        color: #94a3b8;
+        margin-bottom: 0.3rem;
+    }
+
+    .score-bar {
+        height: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 4px;
+        overflow: hidden;
+    }
+
+    .score-fill {
+        height: 100%;
+        border-radius: 4px;
+        transition: width 1s ease;
+    }
+
+    .score-fill.weak {
+        background: var(--color-danger);
+    }
+
+    .score-fill.intermediate {
+        background: var(--color-warning);
+    }
+
+    .score-fill.strong {
+        background: var(--color-success);
+    }
+
+    .advice-section,
+    .tips-section,
+    .topics-section {
+        margin-top: 1rem;
+        padding: 0.8rem;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 8px;
+    }
+
+    .advice-section h4,
+    .tips-section h4,
+    .topics-section h4 {
+        font-size: 0.95rem;
+        color: var(--color-primary);
+        margin-bottom: 0.5rem;
+    }
+
+    .tips-section ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .tips-section li {
+        padding: 0.3rem 0;
+        padding-left: 1.2rem;
+        position: relative;
+        color: #cbd5e1;
+    }
+
+    .tips-section li::before {
+        content: "→";
+        position: absolute;
+        left: 0;
+        color: var(--color-primary);
+    }
+
+    .topic-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .topic-tag {
+        background: rgba(14, 165, 233, 0.15);
+        border: 1px solid rgba(14, 165, 233, 0.3);
+        color: #7dd3fc;
+        padding: 0.25rem 0.7rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+    }
+
+    .rec-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.2rem;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 3rem;
+        background: var(--color-surface);
+        border-radius: 12px;
+    }
+
+    .empty-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+
+    .empty-state h3 {
+        margin-bottom: 0.5rem;
+        color: #e2e8f0;
+    }
+
+    .empty-state p {
+        color: #94a3b8;
+        margin-bottom: 1.5rem;
+    }
+
+    .recommendation-card {
+        margin-bottom: 1.5rem;
+    }
+</style>
+{% endblock %}

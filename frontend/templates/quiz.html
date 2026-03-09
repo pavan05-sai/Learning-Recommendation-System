@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Quiz - {{ subject.name }} - LearningAI{% endblock %}
+{% block content %}
+<div class="quiz-page">
+    <h2>Quiz: {{ subject.name }}</h2>
+    <p class="quiz-instruction">Answer each AI-generated question below. Your answers will be evaluated automatically.
+    </p>
+
+    <form id="quiz-form" method="POST" action="{{ url_for('quiz', subject_id=subject.id) }}">
+        {% for q in questions %}
+        {% set q_idx = loop.index0 %}
+        <div class="question-block">
+            <p><strong>Q{{ loop.index }}. {{ q.question }}</strong></p>
+            {% for option in q.options %}
+            <label><input type="radio" name="q{{ q_idx }}" value="{{ loop.index0 }}" {% if loop.first %}required{% endif
+                    %}> {{ option }}</label><br>
+            {% endfor %}
+        </div>
+        {% endfor %}
+
+        <button type="submit" class="btn-primary">Submit Answers</button>
+    </form>
+</div>
+
+<style>
+    .quiz-page {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .question-block {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+    }
+
+    .question-block p {
+        margin-bottom: 0.5rem;
+        color: #fff;
+    }
+
+    .question-block label {
+        color: #ccc;
+        cursor: pointer;
+        display: inline-block;
+        padding: 0.2rem 0;
+    }
+
+    .quiz-instruction {
+        margin-bottom: 1.5rem;
+        color: #aaa;
+    }
+</style>
+{% endblock %}

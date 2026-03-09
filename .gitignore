@@ -44,8 +44,9 @@ env/
 # Flask instance folder
 instance/
 
-# Database (comment out if you want to include the seeded DB)
-# learning_ai.db
+# Database (auto-generated at runtime)
+learning_ai.db
+*.db
 
 # Logs
 *.log

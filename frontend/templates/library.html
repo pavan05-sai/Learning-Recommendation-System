@@ -1,0 +1,390 @@
+{% extends 'base.html' %}
+{% block title %}Resource Library - LearningAI{% endblock %}
+{% block content %}
+<div class="library-container">
+    <div class="header-section">
+        <h2>AI-Powered Resource Library</h2>
+        <p>Select a subject to generate curated notes and videos using Grok AI.</p>
+    </div>
+
+    <div class="card filter-card">
+        <form action="{{ url_for('library') }}" method="GET" class="filter-form">
+            <div class="form-group">
+                <label>Branch</label>
+                <select name="branch" onchange="this.form.submit()">
+                    {% for b in branches %}
+                    <option value="{{ b }}" {% if b==current_branch %}selected{% endif %}>{{ b }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Semester</label>
+                <select name="semester" onchange="this.form.submit()">
+                    {% for i in range(1, 9) %}
+                    <option value="{{ i }}" {% if i==current_sem %}selected{% endif %}>Semester {{ i }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </form>
+    </div>
+
+    {% if target_subject and ai_resources %}
+    <div id="ai-results" class="ai-results-section">
+        <div class="results-header">
+            <h3>AI Resources for: <span class="highlight">{{ target_subject.name }}</span></h3>
+            <a href="{{ url_for('library', branch=current_branch, semester=current_sem) }}" class="close-btn">Close</a>
+        </div>
+
+        <div class="quick-jump">
+            <button type="button" class="jump-btn" onclick="scrollToSection('notes-column')">Go to Notes</button>
+            <button type="button" class="jump-btn" onclick="scrollToSection('videos-column')">Go to Videos</button>
+        </div>
+
+        <div class="resources-grid">
+            <div class="resource-column" id="notes-column">
+                <h4>Study Notes</h4>
+                {% if ai_resources.notes %}
+                {% for note in ai_resources.notes %}
+                <button type="button" class="resource-item note-item"
+                    onclick="openResource('{{ note.url | e }}', '{{ note.title | e }}', 'Note')">
+                    <div class="res-icon">[N]</div>
+                    <div class="res-content">
+                        <h5>{{ note.title }}</h5>
+                        <p>{{ note.description }}</p>
+                    </div>
+                    <div class="external-icon">Open</div>
+                </button>
+                {% endfor %}
+                {% else %}
+                <p class="no-res">No notes found.</p>
+                {% endif %}
+            </div>
+
+            <div class="resource-column" id="videos-column">
+                <h4>Video Tutorials</h4>
+                {% if ai_resources.videos %}
+                {% for video in ai_resources.videos %}
+                <button type="button" class="resource-item video-item"
+                    onclick="openResource('{{ video.url | e }}', '{{ video.title | e }}', 'Video')">
+                    <div class="res-icon">[V]</div>
+                    <div class="res-content">
+                        <h5>{{ video.title }}</h5>
+                        <p>{{ video.description }}</p>
+                    </div>
+                    <div class="external-icon">Open</div>
+                </button>
+                {% endfor %}
+                {% else %}
+                <p class="no-res">No videos found.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <div id="resource-viewer" class="resource-viewer hidden">
+            <div class="viewer-header">
+                <h4 id="viewer-title">Resource Preview</h4>
+                <button type="button" class="close-viewer-btn" onclick="closeResource()">Close</button>
+            </div>
+            <iframe id="resource-frame" title="Resource Preview" loading="lazy"></iframe>
+            <a id="viewer-external-link" href="#" target="_blank" rel="noopener noreferrer" class="viewer-external">
+                Open in new tab if preview is blocked
+            </a>
+        </div>
+    </div>
+    <script>
+        document.getElementById('ai-results').scrollIntoView({ behavior: 'smooth' });
+
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function openResource(url, title, kind) {
+            if (!/^https?:\/\//i.test(url)) return;
+
+            const viewer = document.getElementById('resource-viewer');
+            const frame = document.getElementById('resource-frame');
+            const viewerTitle = document.getElementById('viewer-title');
+            const externalLink = document.getElementById('viewer-external-link');
+
+            viewerTitle.textContent = `${kind}: ${title}`;
+            frame.src = url;
+            externalLink.href = url;
+
+            viewer.classList.remove('hidden');
+            viewer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function closeResource() {
+            const viewer = document.getElementById('resource-viewer');
+            const frame = document.getElementById('resource-frame');
+            frame.src = '';
+            viewer.classList.add('hidden');
+        }
+    </script>
+    {% endif %}
+
+    <div class="subjects-list">
+        <h3>Subjects in {{ current_branch }} - Sem {{ current_sem }}</h3>
+
+        {% if subjects %}
+        <div class="grid-container">
+            {% for sub in subjects %}
+            <div class="subject-card {% if target_subject and sub.id == target_subject.id %}active-subject{% endif %}">
+                <h4>{{ sub.name }}</h4>
+                <a href="{{ url_for('library', branch=current_branch, semester=current_sem, subject_id=sub.id) }}"
+                    class="btn-primary generate-btn">
+                    Generate Resources
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>No subjects found for this semester.</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <a href="{{ url_for('dashboard') }}" class="btn-secondary back-btn">Back to Dashboard</a>
+</div>
+
+<style>
+    .library-container {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .header-section {
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .filter-card {
+        padding: 1.5rem;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        margin-bottom: 2rem;
+    }
+
+    .filter-form {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .form-group {
+        flex: 1;
+        max-width: 300px;
+    }
+
+    .ai-results-section {
+        background: linear-gradient(145deg, rgba(15, 23, 42, 0.8), rgba(30, 41, 59, 0.9));
+        border: 1px solid var(--color-primary);
+        border-radius: 16px;
+        padding: 2rem;
+        margin-bottom: 3rem;
+        box-shadow: 0 0 30px rgba(14, 165, 233, 0.15);
+        animation: slideDown 0.5s ease-out;
+    }
+
+    @keyframes slideDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .results-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 1rem;
+    }
+
+    .highlight { color: var(--color-primary); }
+
+    .close-btn {
+        color: #94a3b8;
+        text-decoration: none;
+        font-size: 1rem;
+        padding: 0.3rem 0.8rem;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.05);
+        transition: all 0.2s;
+    }
+
+    .close-btn:hover {
+        background: rgba(239, 68, 68, 0.2);
+        color: #fca5a5;
+    }
+
+    .quick-jump {
+        display: flex;
+        gap: 0.8rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .jump-btn {
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.06);
+        color: #e2e8f0;
+        border-radius: 8px;
+        padding: 0.45rem 0.85rem;
+        cursor: pointer;
+    }
+
+    .jump-btn:hover {
+        border-color: var(--color-primary);
+        background: rgba(14, 165, 233, 0.14);
+    }
+
+    .resources-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+
+    .resource-column h4 {
+        margin-bottom: 1rem;
+        color: #e2e8f0;
+        font-size: 1.1rem;
+    }
+
+    .resource-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        background: rgba(255, 255, 255, 0.03);
+        padding: 1rem;
+        border-radius: 10px;
+        margin-bottom: 0.8rem;
+        transition: all 0.3s ease;
+        border: 1px solid transparent;
+        width: 100%;
+        text-align: left;
+        cursor: pointer;
+        color: inherit;
+    }
+
+    .resource-item:hover {
+        transform: translateY(-2px);
+        background: rgba(255, 255, 255, 0.07);
+    }
+
+    .note-item:hover { border-color: rgba(16, 185, 129, 0.4); }
+    .video-item:hover { border-color: rgba(239, 68, 68, 0.4); }
+
+    .res-icon { font-size: 1rem; line-height: 1.6; }
+    .res-content { flex: 1; }
+
+    .res-content h5 {
+        color: #f1f5f9;
+        margin-bottom: 0.2rem;
+        font-size: 1rem;
+    }
+
+    .res-content p {
+        color: #94a3b8;
+        font-size: 0.85rem;
+        margin: 0;
+    }
+
+    .external-icon {
+        color: #64748b;
+        font-size: 0.85rem;
+    }
+
+    .resource-viewer {
+        margin-top: 1.4rem;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 12px;
+        overflow: hidden;
+        background: rgba(2, 6, 23, 0.65);
+    }
+
+    .viewer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.9rem 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .close-viewer-btn {
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: transparent;
+        color: #cbd5e1;
+        border-radius: 8px;
+        padding: 0.35rem 0.75rem;
+        cursor: pointer;
+    }
+
+    #resource-frame {
+        width: 100%;
+        height: 560px;
+        border: 0;
+        background: #0f172a;
+    }
+
+    .viewer-external {
+        display: inline-block;
+        padding: 0.8rem 1rem;
+        color: #7dd3fc;
+        text-decoration: none;
+    }
+
+    .hidden { display: none; }
+
+    .grid-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+    }
+
+    .subject-card {
+        background: rgba(255, 255, 255, 0.03);
+        padding: 1.5rem;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        text-align: center;
+        transition: all 0.3s;
+    }
+
+    .subject-card:hover {
+        background: rgba(255, 255, 255, 0.07);
+        transform: translateY(-3px);
+    }
+
+    .active-subject {
+        border-color: var(--color-primary);
+        background: rgba(14, 165, 233, 0.1);
+    }
+
+    .subject-card h4 {
+        margin-bottom: 1rem;
+        min-height: 3rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .generate-btn {
+        width: 100%;
+        display: inline-block;
+        padding: 0.6rem;
+    }
+
+    .back-btn {
+        margin-top: 3rem;
+        display: inline-block;
+    }
+
+    @media (max-width: 768px) {
+        .resources-grid { grid-template-columns: 1fr; }
+        #resource-frame { height: 420px; }
+    }
+</style>
+{% endblock %}

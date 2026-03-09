@@ -226,6 +226,51 @@ form select:focus {
     margin-bottom: 0.5rem;
 }
 
+/* Flash messages (quiz score feedback, alerts, etc.) */
+.flash-container {
+    max-width: 900px;
+    margin: 0 auto 1.5rem;
+}
+
+.flash-message {
+    padding: 0.9rem 1.25rem;
+    border-radius: var(--radius);
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+    animation: flashSlideIn 0.4s ease-out;
+}
+
+@keyframes flashSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.flash-success {
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #6ee7b7;
+}
+
+.flash-warning {
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    color: #fcd34d;
+}
+
+.flash-danger {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    color: #fca5a5;
+}
+
 /* ===== AUTHENTICATION PAGES STYLING ===== */
 
 /* Auth page wrapper - centers the card */
@@ -589,5 +634,256 @@ body:has(.signup-card)::after {
     .signup-card form input,
     .signup-card form select {
         padding: 0.75rem;
+    }
+}
+
+/* ===== LearnBot Chatbot ===== */
+#learnbot-bubble {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primary), #7c3aed);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 9999;
+    box-shadow: 0 4px 20px rgba(14, 165, 233, 0.45);
+    transition: transform var(--transition), box-shadow var(--transition);
+    font-size: 1.4rem;
+    user-select: none;
+}
+
+#learnbot-bubble:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 28px rgba(14, 165, 233, 0.6);
+}
+
+#learnbot-window {
+    position: fixed;
+    bottom: 5.5rem;
+    right: 2rem;
+    width: 360px;
+    max-height: 520px;
+    background: #12203a;
+    border: 1px solid rgba(14, 165, 233, 0.25);
+    border-radius: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    z-index: 9998;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55);
+    animation: lbSlideUp 0.25s ease-out;
+    overflow: hidden;
+}
+
+#learnbot-window.learnbot-hidden {
+    display: none;
+}
+
+@keyframes lbSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#learnbot-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 1rem;
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.18), rgba(124, 58, 237, 0.18));
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    flex-shrink: 0;
+}
+
+.learnbot-header-info {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.learnbot-avatar {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--color-primary), #7c3aed);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+}
+
+.learnbot-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #e2e8f0;
+}
+
+.learnbot-subtitle {
+    font-size: 0.72rem;
+    color: #64748b;
+}
+
+#learnbot-close {
+    background: none;
+    border: none;
+    color: #64748b;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    transition: color var(--transition), background var(--transition);
+}
+
+#learnbot-close:hover {
+    color: #e2e8f0;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+#learnbot-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(14, 165, 233, 0.3) transparent;
+}
+
+.lb-msg {
+    display: flex;
+    max-width: 88%;
+}
+
+.lb-msg span {
+    padding: 0.6rem 0.85rem;
+    border-radius: 1rem;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    word-break: break-word;
+}
+
+.lb-bot {
+    align-self: flex-start;
+}
+
+.lb-bot span {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #cbd5e1;
+    border-radius: 0.3rem 1rem 1rem 1rem;
+}
+
+.lb-user {
+    align-self: flex-end;
+}
+
+.lb-user span {
+    background: linear-gradient(135deg, var(--color-primary), #7c3aed);
+    color: #fff;
+    border-radius: 1rem 0.3rem 1rem 1rem;
+}
+
+/* Typing indicator */
+.lb-typing span {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    padding: 0.7rem 1rem;
+}
+
+.lb-dot {
+    width: 7px;
+    height: 7px;
+    background: #64748b;
+    border-radius: 50%;
+    animation: lbBounce 1s infinite ease-in-out;
+}
+
+.lb-dot:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.lb-dot:nth-child(3) {
+    animation-delay: 0.30s;
+}
+
+@keyframes lbBounce {
+
+    0%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(-6px);
+    }
+}
+
+#learnbot-input-row {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(0, 0, 0, 0.2);
+    flex-shrink: 0;
+}
+
+#learnbot-input {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.6rem;
+    padding: 0.55rem 0.85rem;
+    color: #e2e8f0;
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color var(--transition);
+}
+
+#learnbot-input:focus {
+    border-color: var(--color-primary);
+}
+
+#learnbot-input::placeholder {
+    color: #475569;
+}
+
+#learnbot-send {
+    background: linear-gradient(135deg, var(--color-primary), #7c3aed);
+    border: none;
+    border-radius: 0.6rem;
+    color: #fff;
+    padding: 0.55rem 0.9rem;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: opacity var(--transition), transform var(--transition);
+}
+
+#learnbot-send:hover {
+    opacity: 0.85;
+    transform: scale(1.05);
+}
+
+@media (max-width: 480px) {
+    #learnbot-window {
+        width: calc(100vw - 2rem);
+        right: 1rem;
+    }
+
+    #learnbot-bubble {
+        right: 1rem;
+        bottom: 1.5rem;
     }
 }

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}LearningAI{% endblock %}</title>
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    {% block head_extra %}{% endblock %}
+</head>
+
+<body>
+    <header class="site-header">
+        <h1 class="logo">LearningAI</h1>
+        {% if session.get('name') %}
+        <nav>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+        {% endif %}
+    </header>
+    <main class="content">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-container">
+            {% for category, message in messages %}
+            <div class="flash-message flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <p>© 2026 LearningAI – All rights reserved.</p>
+    </footer>
+
+    {% if session.get('user_id') %}
+    <!-- ===== Floating LearnBot Chatbot ===== -->
+    <div id="learnbot-bubble" title="Chat with LearnBot" onclick="toggleChat()">
+        <span id="learnbot-bubble-icon">💬</span>
+    </div>
+
+    <div id="learnbot-window" class="learnbot-hidden">
+        <div id="learnbot-header">
+            <div class="learnbot-header-info">
+                <div class="learnbot-avatar">🤖</div>
+                <div>
+                    <div class="learnbot-title">LearnBot</div>
+                    <div class="learnbot-subtitle">AI Study Assistant</div>
+                </div>
+            </div>
+            <button id="learnbot-close" onclick="toggleChat()" title="Close">✕</button>
+        </div>
+
+        <div id="learnbot-messages">
+            <div class="lb-msg lb-bot">
+                <span>Hey there! 👋 I'm LearnBot — ask me about your career roadmap, quiz scores, homework, or any
+                    engineering topic!</span>
+            </div>
+        </div>
+
+        <div id="learnbot-input-row">
+            <input id="learnbot-input" type="text" placeholder="Ask me anything…" autocomplete="off"
+                onkeydown="if(event.key==='Enter') sendChat()" />
+            <button id="learnbot-send" onclick="sendChat()">➤</button>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const chatHistory = [];  // {role, content}
+            let isOpen = false;
+            let isWaiting = false;
+
+            window.toggleChat = function () {
+                isOpen = !isOpen;
+                const win = document.getElementById('learnbot-window');
+                const icon = document.getElementById('learnbot-bubble-icon');
+                win.classList.toggle('learnbot-hidden', !isOpen);
+                icon.textContent = isOpen ? '✕' : '💬';
+                if (isOpen) {
+                    document.getElementById('learnbot-input').focus();
+                    scrollToBottom();
+                }
+            };
+
+            window.sendChat = function () {
+                if (isWaiting) return;
+                const input = document.getElementById('learnbot-input');
+                const msg = input.value.trim();
+                if (!msg) return;
+                input.value = '';
+
+                appendMsg(msg, 'user');
+                chatHistory.push({ role: 'user', content: msg });
+
+                isWaiting = true;
+                appendTyping();
+
+                fetch('/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: msg, history: chatHistory.slice(-10) })
+                })
+                    .then(r => r.json())
+                    .then(data => {
+                        removeTyping();
+                        const reply = data.reply || 'Sorry, I couldn\'t get a response. Try again!';
+                        appendMsg(reply, 'bot');
+                        chatHistory.push({ role: 'assistant', content: reply });
+                    })
+                    .catch(() => {
+                        removeTyping();
+                        appendMsg('Connection error. Make sure the server is running.', 'bot');
+                    })
+                    .finally(() => { isWaiting = false; });
+            };
+
+            function appendMsg(text, who) {
+                const box = document.getElementById('learnbot-messages');
+                const div = document.createElement('div');
+                div.className = `lb-msg lb-${who}`;
+                // Basic markdown: **bold** and bullet points
+                const formatted = text
+                    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/\n/g, '<br>');
+                div.innerHTML = `<span>${formatted}</span>`;
+                box.appendChild(div);
+                scrollToBottom();
+            }
+
+            function appendTyping() {
+                const box = document.getElementById('learnbot-messages');
+                const div = document.createElement('div');
+                div.className = 'lb-msg lb-bot lb-typing';
+                div.id = 'lb-typing-indicator';
+                div.innerHTML = '<span><span class="lb-dot"></span><span class="lb-dot"></span><span class="lb-dot"></span></span>';
+                box.appendChild(div);
+                scrollToBottom();
+            }
+
+            function removeTyping() {
+                const el = document.getElementById('lb-typing-indicator');
+                if (el) el.remove();
+            }
+
+            function scrollToBottom() {
+                const box = document.getElementById('learnbot-messages');
+                box.scrollTop = box.scrollHeight;
+            }
+        })();
+    </script>
+    {% endif %}
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>
