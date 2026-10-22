@@ -1,0 +1,530 @@
+{% extends 'base.html' %}
+{% block title %}Study Notes - LearningAI{% endblock %}
+
+{% block content %}
+<div class="notes-page-container">
+    <div class="notes-header">
+        <div class="notes-header-text">
+            <h2>📚 My Study Notes</h2>
+            <p>Create, manage, and review your personal notes. Ground LearnBot in your own study materials!</p>
+        </div>
+        <button class="btn-primary create-note-trigger" onclick="toggleNoteForm()">+ Create New Note</button>
+    </div>
+
+    <!-- Note Creation / Edit Card (Collapsible) -->
+    <div id="note-form-card" class="card note-form-card hidden">
+        <div class="card-header">
+            <h3 id="form-heading">Write a New Note</h3>
+            <button type="button" class="close-form-btn" onclick="toggleNoteForm()">✕</button>
+        </div>
+        <form id="note-form" action="{{ url_for('create_note_route') }}" method="POST">
+            <input type="hidden" name="note_id" id="note-id" value="">
+            <div class="form-row">
+                <div class="form-group flex-2">
+                    <label for="note-title">Title *</label>
+                    <input type="text" id="note-title" name="title" required placeholder="e.g. CPU Scheduling Algorithms & Gantt Charts" maxlength="150">
+                </div>
+                <div class="form-group flex-1">
+                    <label for="note-subject">Subject *</label>
+                    <input type="text" id="note-subject" name="subject" required list="subjects-datalist" placeholder="e.g. Operating Systems">
+                    <datalist id="subjects-datalist">
+                        {% for sub in subjects %}
+                        <option value="{{ sub.name }}"></option>
+                        {% endfor %}
+                    </datalist>
+                </div>
+                <div class="form-group flex-1">
+                    <label for="note-tags">Tags (optional)</label>
+                    <input type="text" id="note-tags" name="tags" placeholder="os, cpu, algorithms">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="note-content">Note Content (Markdown / Text) *</label>
+                <textarea id="note-content" name="content" rows="7" required placeholder="Type or paste your lecture notes, summaries, formulas, or key concepts here..."></textarea>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn-primary" id="save-note-btn">💾 Save Note</button>
+                <button type="button" class="btn-secondary" onclick="toggleNoteForm()">Cancel</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Search & Filter Controls -->
+    <div class="card filter-bar-card">
+        <form action="{{ url_for('notes') }}" method="GET" class="notes-filter-form">
+            <div class="search-input-group">
+                <input type="text" name="q" value="{{ search_query }}" placeholder="🔍 Search notes by keyword, title, or tag..." class="search-input">
+            </div>
+            <div class="filter-select-group">
+                <select name="subject" onchange="this.form.submit()" class="filter-select">
+                    <option value="">All Subjects</option>
+                    {% for sub in subjects %}
+                    <option value="{{ sub.name }}" {% if sub.name == current_subject_filter %}selected{% endif %}>{{ sub.name }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="btn-primary search-btn">Filter</button>
+                {% if search_query or current_subject_filter %}
+                <a href="{{ url_for('notes') }}" class="btn-secondary clear-btn">Clear</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+
+    <!-- Notes Grid -->
+    {% if notes and notes|length > 0 %}
+    <div class="notes-grid">
+        {% for note in notes %}
+        <div class="card note-card" id="note-card-{{ note.id }}">
+            <div class="note-card-header">
+                <span class="subject-badge">{{ note.subject }}</span>
+                <span class="note-date">{{ note.created_at[:10] if note.created_at else '' }}</span>
+            </div>
+            <h4 class="note-card-title">{{ note.title }}</h4>
+            <div class="note-card-excerpt">
+                {{ note.content[:160] }}{% if note.content|length > 160 %}...{% endif %}
+            </div>
+            {% if note.tags %}
+            <div class="note-tags">
+                {% for tag in note.tags.split(',') %}
+                {% if tag.strip() %}
+                <span class="tag-pill">#{{ tag.strip() }}</span>
+                {% endif %}
+                {% endfor %}
+            </div>
+            {% endif %}
+            <div class="note-card-actions">
+                <button type="button" class="btn-action read-btn" onclick="openReaderModal({{ note | tojson }})">👁️ Read</button>
+                <button type="button" class="btn-action edit-btn" onclick="editNote({{ note | tojson }})">✏️ Edit</button>
+                <form action="{{ url_for('delete_note_route', note_id=note.id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Delete this note permanently?');">
+                    <button type="submit" class="btn-action delete-btn">🗑️ Delete</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card empty-notes-state">
+        <div class="empty-icon">📝</div>
+        <h3>No Notes Found</h3>
+        {% if search_query or current_subject_filter %}
+        <p>No study notes match your search criteria. Try a different query or clear the filter.</p>
+        <a href="{{ url_for('notes') }}" class="btn-secondary">Clear Filters</a>
+        {% else %}
+        <p>You haven't added any study notes yet. Capture lecture summaries, formulas, and revision points here!</p>
+        <button class="btn-primary" onclick="toggleNoteForm()">+ Create Your First Note</button>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- Curated Subject References Section -->
+    <div class="card curated-notes-section">
+        <h3>📖 Curated Syllabus Reference Notes</h3>
+        <p class="section-subtext">Direct verified notes and study portals for Semester {{ session.get('semester', 1) }} ({{ session.get('branch', 'Engineering') }}):</p>
+        <div class="curated-links-grid">
+            {% for sub in subjects %}
+            <div class="curated-link-card">
+                <h5>{{ sub.name }}</h5>
+                <div class="curated-actions">
+                    <a href="https://www.geeksforgeeks.org/engineering-mathematics-tutorials/" target="_blank" rel="noopener noreferrer" class="ext-link-btn gfg-link">GFG Notes ↗</a>
+                    <a href="https://nptel.ac.in/courses" target="_blank" rel="noopener noreferrer" class="ext-link-btn nptel-link">NPTEL Portal ↗</a>
+                    <a href="{{ url_for('library', subject_id=sub.id) }}" class="ext-link-btn ai-lib-link">AI Resource Pack ↗</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Note Reader Modal -->
+<div id="reader-modal" class="modal-overlay hidden" onclick="if(event.target===this) closeReaderModal()">
+    <div class="modal-card">
+        <div class="modal-header">
+            <div>
+                <span class="subject-badge" id="modal-subject">Subject</span>
+                <h3 id="modal-title" style="margin-top: 0.5rem;">Note Title</h3>
+            </div>
+            <button class="close-modal-btn" onclick="closeReaderModal()">✕</button>
+        </div>
+        <div class="modal-body" id="modal-content">
+            <!-- Rendered note content -->
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="copyNoteContent()">📋 Copy Content</button>
+            <button class="btn-primary" onclick="closeReaderModal()">Done</button>
+        </div>
+    </div>
+</div>
+
+<style>
+.notes-page-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.notes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+.notes-header h2 {
+    font-size: 1.9rem;
+    color: #f8fafc;
+}
+.notes-header p {
+    color: #94a3b8;
+    margin-top: 0.25rem;
+}
+.note-form-card {
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid var(--color-primary);
+    box-shadow: 0 0 25px rgba(14, 165, 233, 0.2);
+    animation: fadeIn 0.3s ease-out;
+}
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+.close-form-btn, .close-modal-btn {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.close-form-btn:hover, .close-modal-btn:hover {
+    color: #f8fafc;
+}
+.form-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+.flex-1 { flex: 1; min-width: 200px; }
+.flex-2 { flex: 2; min-width: 280px; }
+.form-group label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+}
+.form-group input, .form-group textarea, .form-group select {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    color: #f8fafc;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--color-primary);
+    outline: none;
+    background: rgba(255, 255, 255, 0.1);
+}
+.form-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+.filter-bar-card {
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+}
+.notes-filter-form {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.search-input-group {
+    flex: 2;
+    min-width: 250px;
+}
+.search-input {
+    width: 100%;
+    padding: 0.65rem 1rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    color: #fff;
+}
+.filter-select-group {
+    display: flex;
+    gap: 0.5rem;
+    flex: 1;
+    min-width: 240px;
+    align-items: center;
+}
+.filter-select {
+    padding: 0.65rem 0.9rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    color: #fff;
+    flex: 1;
+}
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+.note-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.note-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(14, 165, 233, 0.4);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+.note-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+.subject-badge {
+    background: rgba(14, 165, 233, 0.2);
+    color: #38bdf8;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+.note-date {
+    font-size: 0.8rem;
+    color: #64748b;
+}
+.note-card-title {
+    font-size: 1.15rem;
+    color: #f1f5f9;
+    margin-bottom: 0.5rem;
+}
+.note-card-excerpt {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    line-height: 1.5;
+    margin-bottom: 0.85rem;
+    flex-grow: 1;
+    white-space: pre-line;
+}
+.note-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 1rem;
+}
+.tag-pill {
+    background: rgba(255, 255, 255, 0.06);
+    color: #cbd5e1;
+    font-size: 0.75rem;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+}
+.note-card-actions {
+    display: flex;
+    gap: 0.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: 0.75rem;
+}
+.btn-action {
+    background: rgba(255, 255, 255, 0.06);
+    border: none;
+    color: #cbd5e1;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+.btn-action:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+.read-btn:hover { color: #38bdf8; }
+.delete-btn:hover { color: #f87171; }
+.empty-notes-state {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    margin-bottom: 2rem;
+}
+.empty-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+.empty-notes-state h3 {
+    margin-bottom: 0.5rem;
+}
+.empty-notes-state p {
+    color: #94a3b8;
+    max-width: 480px;
+    margin: 0 auto 1.5rem auto;
+}
+.curated-notes-section {
+    margin-top: 2.5rem;
+    padding: 1.5rem;
+}
+.section-subtext {
+    color: #94a3b8;
+    margin-top: 0.25rem;
+    margin-bottom: 1.25rem;
+}
+.curated-links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+}
+.curated-link-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 8px;
+    padding: 1rem;
+}
+.curated-link-card h5 {
+    color: #f1f5f9;
+    margin-bottom: 0.65rem;
+    font-size: 1rem;
+}
+.curated-actions {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+.ext-link-btn {
+    font-size: 0.78rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #cbd5e1;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+.ext-link-btn:hover {
+    background: var(--color-primary);
+    color: #fff;
+    text-decoration: none;
+}
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 1rem;
+}
+.modal-card {
+    background: #0f172a;
+    border: 1px solid rgba(14, 165, 233, 0.4);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 650px;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.modal-body {
+    padding: 1.25rem;
+    overflow-y: auto;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #e2e8f0;
+    white-space: pre-wrap;
+    flex: 1;
+}
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.hidden { display: none !important; }
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+<script>
+let currentModalText = "";
+
+function toggleNoteForm() {
+    const card = document.getElementById('note-form-card');
+    const isHidden = card.classList.contains('hidden');
+    if (isHidden) {
+        // Reset form for new entry
+        document.getElementById('note-form').action = "{{ url_for('create_note_route') }}";
+        document.getElementById('form-heading').textContent = "Write a New Note";
+        document.getElementById('save-note-btn').textContent = "💾 Save Note";
+        document.getElementById('note-id').value = "";
+        document.getElementById('note-title').value = "";
+        document.getElementById('note-subject').value = "";
+        document.getElementById('note-tags').value = "";
+        document.getElementById('note-content').value = "";
+        card.classList.remove('hidden');
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+        card.classList.add('hidden');
+    }
+}
+
+function editNote(note) {
+    const card = document.getElementById('note-form-card');
+    card.classList.remove('hidden');
+    document.getElementById('form-heading').textContent = "Edit Note";
+    document.getElementById('save-note-btn').textContent = "💾 Update Note";
+    document.getElementById('note-form').action = "/notes/" + note.id + "/edit";
+    document.getElementById('note-id').value = note.id;
+    document.getElementById('note-title').value = note.title;
+    document.getElementById('note-subject').value = note.subject;
+    document.getElementById('note-tags').value = note.tags || "";
+    document.getElementById('note-content').value = note.content;
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function openReaderModal(note) {
+    document.getElementById('modal-subject').textContent = note.subject;
+    document.getElementById('modal-title').textContent = note.title;
+    document.getElementById('modal-content').textContent = note.content;
+    currentModalText = `${note.title}\nSubject: ${note.subject}\n\n${note.content}`;
+    document.getElementById('reader-modal').classList.remove('hidden');
+}
+
+function closeReaderModal() {
+    document.getElementById('reader-modal').classList.add('hidden');
+}
+
+function copyNoteContent() {
+    if (navigator.clipboard && currentModalText) {
+        navigator.clipboard.writeText(currentModalText).then(() => {
+            alert('Note copied to clipboard!');
+        });
+    }
+}
+</script>
+{% endblock %}

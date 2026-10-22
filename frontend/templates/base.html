@@ -14,10 +14,14 @@
 
 <body>
     <header class="site-header">
-        <h1 class="logo">LearningAI</h1>
+        <h1 class="logo"><a href="{{ url_for('dashboard') if session.get('name') else url_for('login') }}" style="color: white; text-decoration: none;">LearningAI</a></h1>
         {% if session.get('name') %}
         <nav>
             <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('notes') }}">Notes</a>
+            <a href="{{ url_for('videos') }}">Videos</a>
+            <a href="{{ url_for('library') }}">Library</a>
+            <a href="{{ url_for('recommendations') }}">Recommendations</a>
             <a href="{{ url_for('logout') }}">Logout</a>
         </nav>
         {% endif %}
@@ -35,7 +39,7 @@
         {% block content %}{% endblock %}
     </main>
     <footer class="site-footer">
-        <p>© 2026 LearningAI – All rights reserved.</p>
+        <p>© 2026 LearningAI – Smart Engineering Learning & Recommendation System.</p>
     </footer>
 
     {% if session.get('user_id') %}
@@ -50,7 +54,7 @@
                 <div class="learnbot-avatar">🤖</div>
                 <div>
                     <div class="learnbot-title">LearnBot</div>
-                    <div class="learnbot-subtitle">AI Study Assistant</div>
+                    <div class="learnbot-subtitle" id="learnbot-status-tag">Study Assistant</div>
                 </div>
             </div>
             <button id="learnbot-close" onclick="toggleChat()" title="Close">✕</button>
@@ -110,6 +114,16 @@
                     .then(data => {
                         removeTyping();
                         const reply = data.reply || 'Sorry, I couldn\'t get a response. Try again!';
+                        const statusTag = document.getElementById('learnbot-status-tag');
+                        if (statusTag && data.ai_mode) {
+                            if (data.ai_mode === 'groq') {
+                                statusTag.textContent = '🟢 Groq AI Live';
+                            } else if (data.ai_mode === 'grok') {
+                                statusTag.textContent = '🟢 Grok AI Live';
+                            } else {
+                                statusTag.textContent = '🟡 Verified Syllabus Mode';
+                            }
+                        }
                         appendMsg(reply, 'bot');
                         chatHistory.push({ role: 'assistant', content: reply });
                     })

@@ -1,0 +1,349 @@
+{% extends 'base.html' %}
+{% block title %}Video Tutorials - LearningAI{% endblock %}
+
+{% block content %}
+<div class="videos-page-container">
+    <div class="videos-header">
+        <div class="videos-header-text">
+            <h2>🎥 Video Lectures & Tutorials</h2>
+            <p>Curated engineering video lectures with responsive playback, full controls, and subject filtering.</p>
+        </div>
+    </div>
+
+    <!-- Active Video Player Stage -->
+    <div class="card active-player-card" id="player-stage">
+        <div class="player-wrapper">
+            <iframe id="main-video-frame"
+                src="https://www.youtube.com/embed/{{ active_video.youtube_id }}?rel=0&enablejsapi=1"
+                title="{{ active_video.title }}"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+            </iframe>
+        </div>
+        <div class="video-meta-bar">
+            <div class="video-info">
+                <div class="video-badges">
+                    <span class="subject-badge" id="player-subject">{{ active_video.subject }}</span>
+                    <span class="channel-badge" id="player-channel">{{ active_video.channel }}</span>
+                    <span class="duration-badge" id="player-duration">{{ active_video.duration }}</span>
+                </div>
+                <h3 id="player-title" class="player-video-title">{{ active_video.title }}</h3>
+                <p id="player-description" class="player-video-description">{{ active_video.description }}</p>
+            </div>
+            <div class="player-actions">
+                <a id="player-external-link" href="https://www.youtube.com/watch?v={{ active_video.youtube_id }}" target="_blank" rel="noopener noreferrer" class="btn-secondary ext-yt-btn">
+                    Open on YouTube ↗
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter & Search Controls -->
+    <div class="card filter-bar-card">
+        <form action="{{ url_for('videos') }}" method="GET" class="videos-filter-form">
+            <div class="search-input-group">
+                <input type="text" name="q" value="{{ search_query }}" placeholder="🔍 Search video lectures by title or concept..." class="search-input">
+            </div>
+            <div class="filter-select-group">
+                <select name="subject" onchange="this.form.submit()" class="filter-select">
+                    <option value="">All Subjects</option>
+                    {% for sub_name in all_subjects %}
+                    <option value="{{ sub_name }}" {% if sub_name == current_subject %}selected{% endif %}>{{ sub_name }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="btn-primary search-btn">Search</button>
+                {% if search_query or current_subject %}
+                <a href="{{ url_for('videos') }}" class="btn-secondary clear-btn">Clear</a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+
+    <!-- Video Playlist Grid -->
+    <div class="playlist-header">
+        <h4>Available Lectures ({{ video_list|length }})</h4>
+        <p class="playlist-subtitle">Click any lecture below to play it in the master player above.</p>
+    </div>
+
+    {% if video_list and video_list|length > 0 %}
+    <div class="videos-grid">
+        {% for vid in video_list %}
+        <div class="card video-card {% if vid.youtube_id == active_video.youtube_id %}active-video-card{% endif %}"
+             id="vid-card-{{ vid.youtube_id }}"
+             onclick="selectVideo({{ vid | tojson }})">
+            <div class="thumbnail-wrapper">
+                <img src="https://img.youtube.com/vi/{{ vid.youtube_id }}/mqdefault.jpg" alt="{{ vid.title }}" loading="lazy" class="video-thumb">
+                <div class="thumb-overlay">
+                    <span class="play-icon">▶</span>
+                </div>
+                <span class="thumb-duration">{{ vid.duration }}</span>
+            </div>
+            <div class="video-card-body">
+                <span class="subject-badge-sm">{{ vid.subject }}</span>
+                <h5 class="video-card-title">{{ vid.title }}</h5>
+                <p class="video-channel-name">{{ vid.channel }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card empty-videos-state">
+        <div class="empty-icon">📺</div>
+        <h3>No Video Lectures Found</h3>
+        <p>No video lectures match your search filter. Try clearing your search or picking another subject.</p>
+        <a href="{{ url_for('videos') }}" class="btn-secondary">Show All Lectures</a>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+.videos-page-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.videos-header {
+    margin-bottom: 1.5rem;
+}
+.videos-header h2 {
+    font-size: 1.9rem;
+    color: #f8fafc;
+}
+.videos-header p {
+    color: #94a3b8;
+    margin-top: 0.25rem;
+}
+.active-player-card {
+    background: #0f172a;
+    border: 1px solid rgba(14, 165, 233, 0.35);
+    padding: 0;
+    overflow: hidden;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
+}
+.player-wrapper {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+    height: 0;
+    overflow: hidden;
+    background: #000;
+}
+.player-wrapper iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: 0;
+}
+.video-meta-bar {
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    background: rgba(15, 23, 42, 0.8);
+}
+.video-info {
+    flex: 1;
+    min-width: 280px;
+}
+.video-badges {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin-bottom: 0.65rem;
+    flex-wrap: wrap;
+}
+.subject-badge {
+    background: rgba(14, 165, 233, 0.2);
+    color: #38bdf8;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+.channel-badge {
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+}
+.duration-badge {
+    background: rgba(16, 185, 129, 0.2);
+    color: #34d399;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+.player-video-title {
+    font-size: 1.35rem;
+    color: #f8fafc;
+    margin-bottom: 0.5rem;
+}
+.player-video-description {
+    color: #94a3b8;
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+.ext-yt-btn {
+    white-space: nowrap;
+    padding: 0.6rem 1rem;
+    display: inline-block;
+}
+.filter-bar-card {
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.75rem;
+}
+.videos-filter-form {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.playlist-header {
+    margin-bottom: 1rem;
+}
+.playlist-header h4 {
+    font-size: 1.2rem;
+    color: #f1f5f9;
+}
+.playlist-subtitle {
+    font-size: 0.85rem;
+    color: #64748b;
+}
+.videos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+}
+.video-card {
+    padding: 0;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    background: rgba(15, 23, 42, 0.6);
+}
+.video-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(14, 165, 233, 0.5);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+.active-video-card {
+    border-color: var(--color-primary) !important;
+    box-shadow: 0 0 18px rgba(14, 165, 233, 0.3) !important;
+}
+.thumbnail-wrapper {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    background: #000;
+}
+.video-thumb {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+}
+.thumb-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+.video-card:hover .thumb-overlay {
+    opacity: 1;
+}
+.play-icon {
+    font-size: 2rem;
+    color: #fff;
+    background: rgba(14, 165, 233, 0.85);
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 4px;
+}
+.thumb-duration {
+    position: absolute;
+    bottom: 6px; right: 6px;
+    background: rgba(0, 0, 0, 0.8);
+    color: #f1f5f9;
+    font-size: 0.72rem;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-weight: 600;
+}
+.video-card-body {
+    padding: 0.9rem;
+}
+.subject-badge-sm {
+    font-size: 0.72rem;
+    color: #38bdf8;
+    background: rgba(14, 165, 233, 0.15);
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 0.35rem;
+}
+.video-card-title {
+    font-size: 0.95rem;
+    color: #f1f5f9;
+    line-height: 1.4;
+    margin-bottom: 0.35rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.video-channel-name {
+    font-size: 0.8rem;
+    color: #94a3b8;
+}
+.empty-videos-state {
+    text-align: center;
+    padding: 3rem 1.5rem;
+}
+.empty-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+</style>
+
+<script>
+function selectVideo(video) {
+    const frame = document.getElementById('main-video-frame');
+    const title = document.getElementById('player-title');
+    const desc = document.getElementById('player-description');
+    const subject = document.getElementById('player-subject');
+    const channel = document.getElementById('player-channel');
+    const duration = document.getElementById('player-duration');
+    const extLink = document.getElementById('player-external-link');
+
+    // Update active video iframe with autoplay enabled
+    frame.src = `https://www.youtube.com/embed/${video.youtube_id}?autoplay=1&rel=0&enablejsapi=1`;
+    title.textContent = video.title;
+    desc.textContent = video.description;
+    subject.textContent = video.subject;
+    channel.textContent = video.channel;
+    duration.textContent = video.duration;
+    extLink.href = `https://www.youtube.com/watch?v=${video.youtube_id}`;
+
+    // Update active highlight class
+    document.querySelectorAll('.video-card').forEach(el => el.classList.remove('active-video-card'));
+    const activeCard = document.getElementById(`vid-card-${video.youtube_id}`);
+    if (activeCard) activeCard.classList.add('active-video-card');
+
+    // Scroll smoothly to player stage
+    document.getElementById('player-stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+</script>
+{% endblock %}

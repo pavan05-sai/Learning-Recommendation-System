@@ -1,27 +1,17 @@
 # recommender.py
 """Grok LLM-powered engine for LearningAI.
 All content (subjects, roadmaps, quizzes, recommendations, resources)
-is generated dynamically by the xAI Grok API.
+is generated dynamically by the xAI Grok API, backed by MongoDB Atlas.
 """
 
-import sqlite3
 import json
 import os
 import re
 import requests
 from dotenv import load_dotenv
 
-# Base dir is now the backend folder where this file resides
+# Base dir is the backend folder where this file resides
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
-DB_PATH = os.path.join(BASE_DIR, "learning_ai.db")
-
-# Auto-bootstrap DB schema so AI can generate fresh data without bundled datasets.
-try:
-    from db_init import init_db  # local module
-    init_db()
-except Exception as e:
-    print("[Recommender] Warning: could not initialize database:", e)
-
 
 # Always load .env so the API key is available even when called standalone
 load_dotenv(os.path.join(BASE_DIR, ".env"))
@@ -82,20 +72,19 @@ def _is_generic_subject_name(name):
     return any(re.match(pattern, lowered) for pattern in generic_patterns)
 
 
-def _has_semester_clash(conn, branch, semester, subject_names):
+def _has_semester_clash(branch, semester, subject_names):
     """Check if a semester list is too similar to another semester of same branch."""
     if not subject_names:
         return True
 
-    rows = conn.execute(
-        "SELECT semester, name FROM subjects WHERE branch = ? AND semester != ?",
-        (branch, semester)
-    ).fetchall()
+    import db_manager
+    db = db_manager.get_db()
+    cursor = db.subjects.find({"branch": branch, "semester": {"$ne": int(semester)}})
 
     by_sem = {}
-    for row in rows:
-        sem = int(row["semester"])
-        by_sem.setdefault(sem, set()).add(str(row["name"]).strip().lower())
+    for doc in cursor:
+        sem = int(doc["semester"])
+        by_sem.setdefault(sem, set()).add(str(doc["name"]).strip().lower())
 
     current = {s.strip().lower() for s in subject_names if s and s.strip()}
     if not current:
@@ -109,7 +98,7 @@ def _has_semester_clash(conn, branch, semester, subject_names):
     return False
 
 
-def _subjects_need_regeneration(conn, branch, semester, rows):
+def _subjects_need_regeneration(branch, semester, rows):
     """Validate cached/generated rows and determine if they should be regenerated."""
     names = _clean_subject_names(rows)
     if len(names) < 5:
@@ -124,7 +113,7 @@ def _subjects_need_regeneration(conn, branch, semester, rows):
     # If cached subjects barely align with semester-aware curriculum, refresh them.
     if len(actual_set.intersection(expected_set)) < 2:
         return True
-    return _has_semester_clash(conn, branch, semester, names)
+    return _has_semester_clash(branch, semester, names)
 
 
 def _get_api_key():
@@ -132,34 +121,16 @@ def _get_api_key():
     return os.environ.get("XAI_API_KEY", "")
 
 
-def _get_user_scores(user_id):
-    """Fetch all quiz scores for a user."""
-    conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row
-    cur = conn.cursor()
-    cur.execute(
-        """
-        SELECT s.id AS subject_id, s.name AS subject_name, q.score
-        FROM quizzes q
-        JOIN subjects s ON q.subject_id = s.id
-        WHERE q.user_id = ?
-        """,
-        (user_id,)
-    )
-    rows = cur.fetchall()
-    conn.close()
-    return rows
+def _get_user_scores(user_id, db_path=None):
+    """Fetch all quiz scores for a user from MongoDB."""
+    import db_manager
+    return db_manager.get_user_scores(user_id)
 
 
-def _get_user_info(user_id):
-    """Fetch user profile info."""
-    conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row
-    cur = conn.cursor()
-    cur.execute("SELECT name, branch, semester FROM users WHERE id = ?", (user_id,))
-    row = cur.fetchone()
-    conn.close()
-    return dict(row) if row else {}
+def _get_user_info(user_id, db_path=None):
+    """Fetch user profile info from MongoDB."""
+    import db_manager
+    return db_manager.get_user_info(user_id)
 
 
 def _classify_score(score):
@@ -171,11 +142,36 @@ def _classify_score(score):
         return "strong"
 
 
+def _get_ai_config():
+    """Determine AI endpoint and model based on configured API key."""
+    key = (os.environ.get("GROQ_API_KEY") or os.environ.get("XAI_API_KEY") or "").strip()
+    if not key:
+        return None, None, None, "None"
+
+    if key.startswith("gsk_") or "groq" in os.environ.get("AI_PROVIDER", "").lower():
+        endpoint = "https://api.groq.com/openai/v1/chat/completions"
+        # openai/gpt-oss-120b is the most capable model available on this Groq account
+        # (qwen/qwen3.8-27b has tight 1,000 OTPM limits; gpt-oss-120b has better headroom)
+        model = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
+        provider = "GroqCloud"
+    else:
+        endpoint = "https://api.x.ai/v1/chat/completions"
+        model = os.environ.get("GROK_MODEL", "grok-2-1212")
+        provider = "xAI Grok"
+
+    return key, endpoint, model, provider
+
+
 def _call_grok_api(messages, max_tokens=2000):
-    """Call the xAI Grok API with a list of messages."""
-    api_key = _get_api_key()
+    """Call the LLM API (GroqCloud or xAI Grok) with a list of messages."""
+    api_key, endpoint, model, provider = _get_ai_config()
     if not api_key:
         return None
+
+    # GroqCloud free tier: cap max_tokens to avoid HTTP 429 rate limit errors.
+    # llama-3.3-70b-versatile has 32K tokens/min, but individual calls are capped for safety.
+    if provider == "GroqCloud":
+        max_tokens = min(max_tokens, 800)
 
     headers = {
         "Authorization": f"Bearer {api_key}",
@@ -183,25 +179,20 @@ def _call_grok_api(messages, max_tokens=2000):
     }
 
     payload = {
-        "model": GROK_MODEL,
+        "model": model,
         "messages": messages,
         "temperature": 0.7,
         "max_tokens": max_tokens
     }
 
     try:
-        response = requests.post(GROK_API_URL, headers=headers, json=payload, timeout=30)
+        response = requests.post(endpoint, headers=headers, json=payload, timeout=30)
         if not response.ok:
-            # Print the full API error so it's visible in the terminal
             try:
                 err = response.json()
             except Exception:
                 err = response.text
-            print(f"[Grok API] HTTP {response.status_code} error: {err}")
-            if response.status_code == 403:
-                print("[Grok API] 403 Forbidden — your API key may lack credits/billing. Visit https://console.x.ai to add credits.")
-            elif response.status_code == 401:
-                print("[Grok API] 401 Unauthorised — check your XAI_API_KEY in backend/.env")
+            print(f"[{provider} API] HTTP {response.status_code} error: {err}")
             return None
         data = response.json()
         content = data["choices"][0]["message"]["content"].strip()
@@ -214,10 +205,10 @@ def _call_grok_api(messages, max_tokens=2000):
             content = content[:-3].rstrip("\n")
         return json.loads(content.strip())
     except requests.exceptions.Timeout:
-        print("[Grok API] Request timed out after 30 seconds.")
+        print(f"[{provider} API] Request timed out after 30 seconds.")
         return None
     except Exception as e:
-        print(f"[Grok API] Unexpected error: {e}")
+        print(f"[{provider} API] Unexpected error: {e}")
         return None
 
 
@@ -511,32 +502,20 @@ def _get_fallback_roadmap(branch):
 
 # ==================== AI GENERATION FUNCTIONS ====================
 
-def generate_subjects(branch, semester):
+def generate_subjects(branch, semester, db_path=None):
     """Generate subjects for a branch/semester using Grok AI.
-    Results are cached in the subjects DB table.
-    Returns a list of subject dicts with id, name, branch, semester, roadmap_json.
+    Results are cached in MongoDB Atlas.
+    Returns a list of subject dicts with id, name, branch, semester, roadmap.
     """
     semester = _normalize_semester(semester)
-    conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row
+    import db_manager
 
     # Check cache first
-    existing = conn.execute(
-        "SELECT * FROM subjects WHERE branch = ? AND semester = ?",
-        (branch, semester)
-    ).fetchall()
-
+    existing = db_manager.get_subjects_by_branch_sem(branch, semester)
     if existing:
-        existing_list = [dict(row) for row in existing]
-        # Heal bad cached data so each semester keeps distinct, valid subjects.
-        if not _subjects_need_regeneration(conn, branch, semester, existing_list):
-            conn.close()
-            return existing_list
-        conn.execute(
-            "DELETE FROM subjects WHERE branch = ? AND semester = ?",
-            (branch, semester)
-        )
-        conn.commit()
+        if not _subjects_need_regeneration(branch, semester, existing):
+            return existing
+        db_manager.delete_subjects_by_branch_sem(branch, semester)
 
     # Generate via AI with strict AICTE/UGC-aligned prompt
     system_msg = """You are an AI Academic Learning Recommendation Engine for Indian BTech and MTech students.
@@ -597,7 +576,6 @@ FINAL VALIDATION: If any subject is generic, fake, or unrelated to {branch}/Seme
     result = _call_grok_api(messages, max_tokens=3000)
 
     if not result or not isinstance(result, list):
-        # Fallback: use real branch-based default subjects (never generic placeholders)
         fallback_subjects = _get_fallback_subjects(branch, semester)
         result = [{"name": s, "roadmap": []} for s in fallback_subjects]
     else:
@@ -606,50 +584,26 @@ FINAL VALIDATION: If any subject is generic, fake, or unrelated to {branch}/Seme
             len(ai_names) < 5
             or len({n.lower() for n in ai_names}) < 5
             or any(_is_generic_subject_name(name) for name in ai_names)
-            or _has_semester_clash(conn, branch, semester, ai_names)
+            or _has_semester_clash(branch, semester, ai_names)
         ):
             fallback_subjects = _get_fallback_subjects(branch, semester)
             result = [{"name": s, "roadmap": []} for s in fallback_subjects]
 
-    # Save to DB
-    cur = conn.cursor()
-    for sub in result:
-        roadmap_str = json.dumps(sub.get("roadmap", []))
-        try:
-            cur.execute(
-                "INSERT OR IGNORE INTO subjects (name, branch, semester, roadmap_json) VALUES (?, ?, ?, ?)",
-                (sub["name"], branch, semester, roadmap_str)
-            )
-        except Exception as e:
-            print(f"Error inserting subject: {e}")
-    conn.commit()
-
-    # Fetch back with IDs (guaranteed to have valid integer IDs)
-    rows = conn.execute(
-        "SELECT * FROM subjects WHERE branch = ? AND semester = ? ORDER BY id ASC",
-        (branch, semester)
-    ).fetchall()
-    conn.close()
-
-    return [dict(row) for row in rows]
+    # Save to MongoDB Atlas
+    return db_manager.save_subjects_batch(branch, semester, result)
 
 
-def generate_roadmap(branch):
+def generate_roadmap(branch, db_path=None):
     """Generate a career roadmap for a branch using Grok AI.
     Returns a list of 8 strings (one per semester).
-    Cached in the roadmaps DB table.
+    Cached in MongoDB roadmaps collection.
     """
-    conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row
+    import db_manager
 
     # Check cache
-    existing = conn.execute("SELECT roadmap_json FROM roadmaps WHERE branch = ?", (branch,)).fetchone()
-    if existing:
-        conn.close()
-        try:
-            return json.loads(existing["roadmap_json"])
-        except:
-            pass
+    existing = db_manager.get_roadmap_by_branch(branch)
+    if existing and len(existing) >= 8:
+        return existing
 
     # Generate via AI
     system_msg = "You are a career advisor for engineering students. Return ONLY valid JSON."
@@ -674,28 +628,19 @@ Rules:
     result = _call_grok_api(messages)
 
     if not result or not isinstance(result, list) or len(result) < 8:
-        conn.close()  # Always close before early return to prevent resource leak
         if result and isinstance(result, list) and len(result) > 0:
-            # Pad short list to 8 items instead of discarding all results
             padded = list(result)
             while len(padded) < 8:
                 padded.append(f"Semester {len(padded)+1} skills for {branch}")
+            db_manager.save_roadmap_by_branch(branch, padded)
             return padded
-        return _get_fallback_roadmap(branch)
+        fallback = _get_fallback_roadmap(branch)
+        db_manager.save_roadmap_by_branch(branch, fallback)
+        return fallback
 
-    # Cache in DB
-    roadmap_str = json.dumps(result[:8])
-    try:
-        conn.execute(
-            "INSERT OR REPLACE INTO roadmaps (branch, roadmap_json) VALUES (?, ?)",
-            (branch, roadmap_str)
-        )
-        conn.commit()
-    except Exception as e:
-        print(f"Error caching roadmap: {e}")
-    conn.close()
-
-    return result[:8]
+    roadmap_list = result[:8]
+    db_manager.save_roadmap_by_branch(branch, roadmap_list)
+    return roadmap_list
 
 
 def generate_quiz(subject_name):
@@ -942,11 +887,11 @@ def _get_fallback_quiz(subject_name):
 
 # ==================== EXISTING AI FUNCTIONS ====================
 
-def get_recommendations(user_id):
+def get_recommendations(user_id, db_path=None):
     """Return personalized recommendations using Grok LLM."""
-    scores = _get_user_scores(user_id)
+    scores = _get_user_scores(user_id, db_path)
     scores_data = [{"subject": row["subject_name"], "score": row["score"]} for row in scores]
-    user_info = _get_user_info(user_id)
+    user_info = _get_user_info(user_id, db_path)
 
     # Construct prompt
     scores_text = ""
@@ -1229,17 +1174,34 @@ Rules:
 
 # ==================== CHATBOT ====================
 
-def chat_with_ai(user_id, user_message, history=None):
+def _find_relevant_notes(user_id, query, db_path=None):
+    """Retrieve any personal study notes of the user that match the query words."""
+    try:
+        import db_manager
+        notes = db_manager.get_notes_for_user(user_id)
+        q_words = [w.lower() for w in query.split() if len(w) > 3]
+        matched = []
+        for n in notes:
+            text = f"{n.get('title', '')} {n.get('subject', '')} {n.get('content', '')}".lower()
+            if any(w in text for w in q_words):
+                matched.append(n)
+        return matched[:2]
+    except Exception:
+        return []
+
+
+def chat_with_ai(user_id, user_message, history=None, db_path=None, return_mode=False):
     """
     Main chatbot entry point.
     Tries Grok API with full user context. Falls back to smart local responder.
+    Grounds answers in student's notes and syllabus performance.
     history = list of {role: 'user'|'assistant', content: str}
     """
     if history is None:
         history = []
 
-    user_info = _get_user_info(user_id)
-    scores    = _get_user_scores(user_id)
+    user_info = _get_user_info(user_id, db_path)
+    scores    = _get_user_scores(user_id, db_path)
 
     name   = user_info.get("name", "Student")
     branch = user_info.get("branch", "Engineering")
@@ -1253,6 +1215,15 @@ def chat_with_ai(user_id, user_message, history=None):
     roadmap = _get_fallback_roadmap(branch)
     roadmap_text = "\n".join(f"  {item}" for item in roadmap)
 
+    # Grounding: retrieve any user notes matching the question
+    relevant_notes = _find_relevant_notes(user_id, user_message, db_path)
+    notes_context = ""
+    if relevant_notes:
+        notes_lines = []
+        for n in relevant_notes:
+            notes_lines.append(f"  [Note: {n.get('title')} - {n.get('subject')}]: {n.get('content', '')[:250]}")
+        notes_context = "\nStudent's Saved Study Notes:\n" + "\n".join(notes_lines) + "\n"
+
     system_msg = f"""You are LearnBot, an intelligent AI study assistant built into the LearningAI platform.
 
 Student Profile:
@@ -1262,13 +1233,14 @@ Student Profile:
 
 Quiz Performance:
 {scores_lines}
-
+{notes_context}
 Career Roadmap for {branch}:
 {roadmap_text}
 
 Your role:
 - Help the student with homework and concept explanations
 - Give personalised career and study advice based on their scores
+- If the student has saved notes matching their question, reference them
 - Explain topics related to their branch and semester
 - Motivate and guide the student
 - Answer general engineering/science questions clearly
@@ -1285,20 +1257,28 @@ Always respond in a friendly, encouraging, academic tone."""
             messages.append({"role": role, "content": content})
     messages.append({"role": "user", "content": user_message})
 
-    api_key = _get_api_key()
+    api_key, endpoint, model, provider = _get_ai_config()
     if api_key:
         headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
-        payload = {"model": GROK_MODEL, "messages": messages, "temperature": 0.75, "max_tokens": 600}
+        payload = {"model": model, "messages": messages, "temperature": 0.75, "max_tokens": 600}
         try:
-            response = requests.post(GROK_API_URL, headers=headers, json=payload, timeout=30)
+            response = requests.post(endpoint, headers=headers, json=payload, timeout=30)
             if response.ok:
-                return response.json()["choices"][0]["message"]["content"].strip()
+                ans = response.json()["choices"][0]["message"]["content"].strip()
+                tag = "groq" if provider == "GroqCloud" else "grok"
+                return (ans, tag) if return_mode else ans
             else:
-                print(f"[LearnBot API] HTTP {response.status_code}")
+                print(f"[{provider} API] HTTP {response.status_code}")
         except Exception as e:
-            print(f"[LearnBot API] Error: {e}")
+            print(f"[{provider} API] Error: {e}")
 
-    return _local_chat_fallback(user_message, user_info, list(scores), roadmap)
+    # Fallback to verified local educational engine
+    fallback_reply = _local_chat_fallback(user_message, user_info, list(scores), roadmap)
+    if relevant_notes:
+        note_ref = f"📌 *From your notes on {relevant_notes[0].get('title')} ({relevant_notes[0].get('subject')}):*\n> \"{relevant_notes[0].get('content')[:180]}...\"\n\n"
+        fallback_reply = note_ref + fallback_reply
+
+    return (fallback_reply, "offline_engine") if return_mode else fallback_reply
 
 
 def _detect_branch_from_message(msg):

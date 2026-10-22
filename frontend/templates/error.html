@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Error {{ code }} - LearningAI{% endblock %}
+{% block content %}
+<div class="error-page">
+    <div class="error-card">
+        <div class="error-icon">
+            {% if code == 404 %}🔍{% elif code == 500 %}⚙️{% else %}❌{% endif %}
+        </div>
+        <h2 class="error-code">{{ code }}</h2>
+        <p class="error-message-text">{{ message }}</p>
+        <a href="{{ url_for('dashboard') if session.get('user_id') else url_for('login') }}" class="btn-primary">
+            {% if session.get('user_id') %}← Back to Dashboard{% else %}Go to Login{% endif %}
+        </a>
+    </div>
+</div>
+<style>
+    .error-page {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 60vh;
+    }
+    .error-card {
+        text-align: center;
+        background: rgba(255,255,255,0.05);
+        padding: 3rem 2rem;
+        border-radius: 1rem;
+        border: 1px solid rgba(255,255,255,0.1);
+        max-width: 420px;
+    }
+    .error-icon { font-size: 4rem; margin-bottom: 1rem; }
+    .error-code {
+        font-size: 3rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--color-primary), #6366f1);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+    }
+    .error-message-text {
+        color: #94a3b8;
+        margin-bottom: 2rem;
+        font-size: 1.05rem;
+    }
+</style>
+{% endblock %}

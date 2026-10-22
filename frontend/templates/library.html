@@ -99,6 +99,17 @@
             if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
+        function toYouTubeEmbedUrl(url) {
+            try {
+                const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+                const match = url.match(regExp);
+                if (match && match[2].length === 11) {
+                    return `https://www.youtube.com/embed/${match[2]}?autoplay=1&rel=0`;
+                }
+            } catch (e) {}
+            return url;
+        }
+
         function openResource(url, title, kind) {
             if (!/^https?:\/\//i.test(url)) return;
 
@@ -108,8 +119,15 @@
             const externalLink = document.getElementById('viewer-external-link');
 
             viewerTitle.textContent = `${kind}: ${title}`;
-            frame.src = url;
             externalLink.href = url;
+
+            if (kind === 'Video' || url.includes('youtube.com') || url.includes('youtu.be')) {
+                frame.src = toYouTubeEmbedUrl(url);
+                frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+                frame.allowFullscreen = true;
+            } else {
+                frame.src = url;
+            }
 
             viewer.classList.remove('hidden');
             viewer.scrollIntoView({ behavior: 'smooth', block: 'start' });
