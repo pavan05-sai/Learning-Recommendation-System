@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: learningai-backend
+    runtime: python
+    region: singapore  # Closest to India for low latency
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120 --access-logfile - --error-logfile -
+    envVars:
+      - key: MONGODB_URI
+        sync: false   # Set manually in Render dashboard
+      - key: MONGODB_DB_NAME
+        value: learningai
+      - key: XAI_API_KEY
+        sync: false   # Set manually in Render dashboard
+      - key: SECRET_KEY
+        generateValue: true   # Render will auto-generate a secure random value
+      - key: PYTHON_VERSION
+        value: 3.11.9
