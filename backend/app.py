@@ -1,113 +1,206 @@
 # backend/app.py
 
-"""Main Flask application for LearningAI.
-Provides routes for signup, login, dashboard, semester view, quiz handling, and recommendations.
-All content (subjects, roadmaps, quizzes) is generated dynamically by the Grok AI API.
+"""
+Main Flask application for LearningAI.
+Provides routes for signup, login, dashboard, semester view, quiz handling,
+notes management, video lectures, and recommendations.
+All content (subjects, roadmaps, quizzes) is generated dynamically by the Grok AI API,
+with comprehensive local fallbacks when the API is unavailable.
+Supports MongoDB Atlas (via pymongo) and SQLite persistence.
 """
 
 from flask import Flask, render_template, request, redirect, url_for, session, jsonify, flash
 from werkzeug.security import generate_password_hash, check_password_hash
 from dotenv import load_dotenv
-import sqlite3
 import os
 import json
+import time
 
-# Load env from backend folder
+# Optional CORS support for cross-origin deployments (e.g. Vercel frontend + Render backend)
+try:
+    from flask_cors import CORS
+    CORS_AVAILABLE = True
+except ImportError:
+    CORS_AVAILABLE = False
+
+# ---------------------------------------------------------------------------
+# Bootstrap — load env BEFORE any other module reads it
+# ---------------------------------------------------------------------------
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 load_dotenv(os.path.join(BASE_DIR, ".env"))
 
-# Setup Flask with new template/static paths
-# frontend is at ../frontend relative to backend/app.py
+# ---------------------------------------------------------------------------
+# Startup validation
+# ---------------------------------------------------------------------------
+SECRET_KEY = os.environ.get("SECRET_KEY", "")
+if not SECRET_KEY or SECRET_KEY in (
+    "learningai-change-this-to-a-long-random-secret",
+    "change-this-to-a-long-random-secret-key",
+):
+    import secrets
+    SECRET_KEY = secrets.token_hex(32)
+    print(
+        "[Startup] [WARN] SECRET_KEY is not set or is using the default placeholder. "
+        "Generated random session key. Set SECRET_KEY in your .env for persistence across restarts."
+    )
+
+if not (os.environ.get("GROQ_API_KEY") or os.environ.get("XAI_API_KEY")):
+    print(
+        "[Startup] [INFO] Neither GROQ_API_KEY nor XAI_API_KEY is set. "
+        "The AI features will use the verified syllabus knowledge engine."
+    )
+
+# ---------------------------------------------------------------------------
+# Flask setup
+# ---------------------------------------------------------------------------
 FRONTEND_DIR = os.path.join(os.path.dirname(BASE_DIR), "frontend")
 TEMPLATE_DIR = os.path.join(FRONTEND_DIR, "templates")
 STATIC_DIR = os.path.join(FRONTEND_DIR, "static")
 
 app = Flask(__name__, template_folder=TEMPLATE_DIR, static_folder=STATIC_DIR)
-# Load stable secret key from env; fall back to a fixed default if not set
-# Using os.urandom(24) on every restart would invalidate all existing sessions
-app.secret_key = os.environ.get("SECRET_KEY", "learningai-default-secret-key-change-in-prod")
+app.secret_key = SECRET_KEY
 
-DB_PATH = os.path.join(BASE_DIR, "learning_ai.db")
-
-# Auto-create DB schema when the sqlite file was removed/emptied.
-# Keeps the app functional without bundled datasets; AI will repopulate on demand.
+# Configure Flask to serialize MongoDB ObjectIds and datetimes natively
 try:
-    from db_init import init_db  # local module
-    init_db()
+    from bson.objectid import ObjectId
+    from datetime import datetime, date
+    from flask.json.provider import DefaultJSONProvider
+
+    class MongoJSONProvider(DefaultJSONProvider):
+        def default(self, obj):
+            if isinstance(obj, ObjectId):
+                return str(obj)
+            if isinstance(obj, (datetime, date)):
+                return obj.isoformat()
+            return super().default(obj)
+
+    app.json = MongoJSONProvider(app)
+except Exception:
+    pass
+
+# Secure session cookies
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024  # 16 MB max request payload
+
+if CORS_AVAILABLE:
+    CORS(app, supports_credentials=True)
+
+# ---------------------------------------------------------------------------
+# Database initialization (Pure MongoDB Atlas)
+# ---------------------------------------------------------------------------
+import db_manager
+import video_catalog
+
+try:
+    active_db = db_manager.init_db()
+    print(f"[Startup] [OK] Active database engine: {active_db}")
 except Exception as e:
-    print("[Startup] Warning: could not initialize database:", e)
+    print(f"[Startup] [ERROR] Database init error: {e}")
 
 
-# Branches list (used for UI dropdowns, not data)
+# ---------------------------------------------------------------------------
+# Branches list (used for UI dropdowns)
+# ---------------------------------------------------------------------------
 BRANCHES = [
-    "Computer Science Engineering", "Information Technology", "Artificial Intelligence & Machine Learning",
+    "Computer Science Engineering", "Information Technology",
+    "Artificial Intelligence & Machine Learning",
     "Data Science", "Web Development", "Cyber Security", "Cloud & DevOps",
-    "Mechanical Engineering", "Electrical Engineering", "Electronics & Communication Engineering",
+    "Mechanical Engineering", "Electrical Engineering",
+    "Electronics & Communication Engineering",
     "Civil Engineering", "Chemical Engineering", "Biotechnology",
     "Automobile Engineering", "Aerospace Engineering", "Instrumentation Engineering"
 ]
 
-def get_db_connection():
-    conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row
-    return conn
+# ---------------------------------------------------------------------------
+# In-memory rate limiter for /chat endpoint (20 requests/minute per user)
+# ---------------------------------------------------------------------------
+_chat_rate: dict = {}
+CHAT_RATE_LIMIT = 20
+CHAT_RATE_WINDOW = 60
 
-# ---------- Authentication ----------
+
+def _check_chat_rate(user_id) -> bool:
+    now = time.time()
+    window_start = now - CHAT_RATE_WINDOW
+    timestamps = _chat_rate.get(str(user_id), [])
+    timestamps = [t for t in timestamps if t > window_start]
+    if len(timestamps) >= CHAT_RATE_LIMIT:
+        _chat_rate[str(user_id)] = timestamps
+        return False
+    timestamps.append(now)
+    _chat_rate[str(user_id)] = timestamps
+    return True
+
+
+# ---------------------------------------------------------------------------
+# Authentication routes
+# ---------------------------------------------------------------------------
 @app.route('/signup', methods=['GET', 'POST'])
 def signup():
     if request.method == 'POST':
-        name = request.form['name']
-        email = request.form['email']
-        password = request.form['password']
-        branch = request.form['branch']
-        semester = int(request.form['semester'])
-        pw_hash = generate_password_hash(password)
-        conn = get_db_connection()
+        name = (request.form.get('name') or '').strip()
+        email = (request.form.get('email') or '').strip().lower()
+        password = request.form.get('password') or ''
+        branch = request.form.get('branch') or ''
         try:
-            conn.execute(
-                "INSERT INTO users (name, email, password_hash, branch, semester) VALUES (?,?,?,?,?)",
-                (name, email, pw_hash, branch, semester)
-            )
-            conn.commit()
-            conn.close()
+            semester = int(request.form.get('semester', 1))
+        except (TypeError, ValueError):
+            semester = 1
+
+        if not name or not email or not password or not branch:
+            return render_template('signup.html', error='Please fill in all fields.')
+
+        if len(password) < 6:
+            return render_template('signup.html', error='Password must be at least 6 characters.')
+
+        # Check existing user
+        existing = db_manager.get_user_by_email(email)
+        if existing:
+            return render_template('signup.html', error='Email already registered.')
+
+        pw_hash = generate_password_hash(password)
+        uid = db_manager.create_user(name, email, pw_hash, branch, semester)
+        if uid:
+            flash('Account created successfully! Please log in.', 'success')
             return redirect(url_for('login'))
-        except sqlite3.IntegrityError:
-            conn.close()
-            return render_template('signup.html', error='Email already registered')
-        except Exception as e:
-            conn.close()
-            return render_template('signup.html', error=f'An error occurred: {e}')
+        else:
+            return render_template('signup.html', error='An error occurred during signup. Please try again.')
+
     return render_template('signup.html')
+
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
-        email = request.form['email']
-        password = request.form['password']
-        
-        if not email or not password:
-            return render_template('login.html', error='Please fill all fields')
+        email = (request.form.get('email') or '').strip().lower()
+        password = request.form.get('password') or ''
 
-        conn = get_db_connection()
-        user = conn.execute('SELECT * FROM users WHERE email = ?', (email,)).fetchone()
-        conn.close()
-        
+        if not email or not password:
+            return render_template('login.html', error='Please fill in all fields.')
+
+        user = db_manager.get_user_by_email(email)
+
         if user and check_password_hash(user['password_hash'], password):
             session['user_id'] = user['id']
             session['name'] = user['name']
             session['branch'] = user['branch']
             session['semester'] = user['semester']
             return redirect(url_for('dashboard'))
-        else:
-            return render_template('login.html', error='Invalid credentials')
+        return render_template('login.html', error='Invalid email or password.')
+
     return render_template('login.html')
+
 
 @app.route('/logout')
 def logout():
     session.clear()
     return redirect(url_for('login'))
 
-# ---------- Dashboard ----------
+
+# ---------------------------------------------------------------------------
+# Dashboard
+# ---------------------------------------------------------------------------
 @app.route('/')
 @app.route('/dashboard')
 def dashboard():
@@ -117,38 +210,33 @@ def dashboard():
     branch = session['branch']
     semester = session['semester']
 
-    # AI-generate subjects if not cached in DB
     from recommender import generate_subjects, generate_roadmap
     subjects_data = generate_subjects(branch, semester)
-    
-    # AI-generate career roadmap
     domain_roadmap = generate_roadmap(branch)
-    
-    # Get quiz scores for this user
-    conn = get_db_connection()
-    scores = conn.execute(
-        "SELECT s.name, q.score FROM quizzes q JOIN subjects s ON q.subject_id = s.id WHERE q.user_id = ?",
-        (user_id,)
-    ).fetchall()
-    conn.close()
 
-    # Build a dict of subject -> score (or None)
-    score_map = {row['name']: row['score'] for row in scores}
-    return render_template('dashboard.html', name=session['name'], branch=branch, semester=semester, subjects=subjects_data, scores=score_map, domain_roadmap=domain_roadmap)
+    # Fetch user quiz results
+    quiz_results = db_manager.get_user_quiz_results(user_id)
+    score_map = {row['subject_name']: row['score'] for row in quiz_results}
 
-# ---------- Semester view ----------
+    return render_template(
+        'dashboard.html',
+        name=session['name'], branch=branch, semester=semester,
+        subjects=subjects_data, scores=score_map, domain_roadmap=domain_roadmap
+    )
+
+
+# ---------------------------------------------------------------------------
+# Semester view
+# ---------------------------------------------------------------------------
 @app.route('/semester/<int:sem>')
 def semester_view(sem):
     if 'user_id' not in session:
         return redirect(url_for('login'))
-    
+
     branch = session['branch']
-    
-    # AI-generate subjects if not cached
     from recommender import generate_subjects
     subjects_data = generate_subjects(branch, sem)
 
-    # Parse roadmap_json for each subject
     subjects = []
     for s in subjects_data:
         sub = dict(s) if not isinstance(s, dict) else s
@@ -163,199 +251,375 @@ def semester_view(sem):
 
     return render_template('semester.html', semester=sem, subjects=subjects)
 
-# ---------- Quiz (AI-generated questions) ----------
-@app.route('/quiz/<int:subject_id>', methods=['GET', 'POST'])
+
+# ---------------------------------------------------------------------------
+# Notes Feature (Phase 3 CRUD, Search, Filter, Grounding)
+# ---------------------------------------------------------------------------
+@app.route('/notes', methods=['GET'])
+def notes():
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+
+    user_id = session['user_id']
+    search_q = request.args.get('q', '').strip()
+    subject_filter = request.args.get('subject', '').strip()
+
+    from recommender import generate_subjects
+    subjects = generate_subjects(session['branch'], session['semester'])
+
+    user_notes = db_manager.get_notes_for_user(
+        user_id,
+        search=search_q if search_q else None,
+        subject=subject_filter if subject_filter else None
+    )
+
+    return render_template(
+        'notes.html',
+        notes=user_notes,
+        subjects=subjects,
+        search_query=search_q,
+        current_subject_filter=subject_filter
+    )
+
+
+@app.route('/notes/create', methods=['POST'])
+def create_note_route():
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+
+    user_id = session['user_id']
+    title = (request.form.get('title') or '').strip()
+    subject = (request.form.get('subject') or '').strip()
+    content = (request.form.get('content') or '').strip()
+    tags = (request.form.get('tags') or '').strip()
+
+    if not title or not subject or not content:
+        flash('Please provide title, subject, and note content.', 'danger')
+        return redirect(url_for('notes'))
+
+    nid = db_manager.create_note(user_id, title, subject, content, tags)
+    if nid:
+        flash(f'Note "{title}" saved successfully!', 'success')
+    else:
+        flash('Could not save note. Please try again.', 'danger')
+
+    return redirect(url_for('notes'))
+
+
+@app.route('/notes/<note_id>/edit', methods=['POST'])
+def edit_note_route(note_id):
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+
+    user_id = session['user_id']
+    title = (request.form.get('title') or '').strip()
+    subject = (request.form.get('subject') or '').strip()
+    content = (request.form.get('content') or '').strip()
+    tags = (request.form.get('tags') or '').strip()
+
+    if not title or not subject or not content:
+        flash('Please fill in all required note fields.', 'danger')
+        return redirect(url_for('notes'))
+
+    ok = db_manager.update_note(note_id, user_id, title, subject, content, tags)
+    if ok:
+        flash(f'Note "{title}" updated successfully.', 'success')
+    else:
+        flash('Could not update note. Access denied or note not found.', 'danger')
+
+    return redirect(url_for('notes'))
+
+
+@app.route('/notes/<note_id>/delete', methods=['POST'])
+def delete_note_route(note_id):
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+
+    user_id = session['user_id']
+    ok = db_manager.delete_note(note_id, user_id)
+    if ok:
+        flash('Note deleted successfully.', 'success')
+    else:
+        flash('Could not delete note.', 'danger')
+
+    return redirect(url_for('notes'))
+
+
+# ---------------------------------------------------------------------------
+# Video Tutorials & Lectures (Phase 4)
+# ---------------------------------------------------------------------------
+@app.route('/videos', methods=['GET'])
+def videos():
+    if 'user_id' not in session:
+        return redirect(url_for('login'))
+
+    subject_filter = request.args.get('subject', '').strip()
+    search_q = request.args.get('q', '').strip()
+
+    vids = video_catalog.get_all_videos(
+        subject=subject_filter if subject_filter else None,
+        search=search_q if search_q else None
+    )
+
+    all_subjects = video_catalog.get_all_subject_names()
+    active_video = vids[0] if vids else video_catalog.VERIFIED_VIDEOS[0]
+
+    return render_template(
+        'videos.html',
+        video_list=vids,
+        active_video=active_video,
+        all_subjects=all_subjects,
+        current_subject=subject_filter,
+        search_query=search_q
+    )
+
+
+# ---------------------------------------------------------------------------
+# Quiz
+# ---------------------------------------------------------------------------
+@app.route('/quiz/<subject_id>', methods=['GET', 'POST'])
 def quiz(subject_id):
     if 'user_id' not in session:
         return redirect(url_for('login'))
-    
-    conn = get_db_connection()
-    subject = conn.execute('SELECT * FROM subjects WHERE id = ?', (subject_id,)).fetchone()
-    conn.close()
-    
+
+    subject = db_manager.get_subject_by_id(subject_id)
     if not subject:
         return redirect(url_for('dashboard'))
 
     if request.method == 'POST':
-        # Get the correct answers from session (stored during GET)
         correct_answers = session.get('quiz_answers', {})
-        
-        score_counter = 0
         total_questions = len(correct_answers)
-        
+
         if total_questions == 0:
             return redirect(url_for('dashboard'))
-        
+
+        score_counter = 0
         for q_id, correct_idx in correct_answers.items():
             user_answer = request.form.get(q_id)
             if user_answer is not None and int(user_answer) == int(correct_idx):
                 score_counter += 1
-        
-        # Calculate percentage
+
         final_score = int((score_counter / total_questions) * 100)
-        
-        # Store in DB
-        conn = get_db_connection()
-        conn.execute(
-            "INSERT INTO quizzes (user_id, subject_id, score) VALUES (?,?,?)",
-            (session['user_id'], subject_id, final_score)
-        )
-        conn.commit()
-        conn.close()
-        
-        # Clean up session
+
+        db_manager.save_quiz_result(session['user_id'], subject_id, final_score)
         session.pop('quiz_answers', None)
-        
-        # Flash the score result to the user
+
         if final_score >= 70:
-            flash(f'✅ Quiz Complete! You scored {final_score}/100 on {subject["name"]}. Great job!', 'success')
+            flash(f'Quiz Complete! You scored {final_score}/100 on {subject["name"]}. Great job!', 'success')
         elif final_score >= 40:
-            flash(f'📈 Quiz Complete! You scored {final_score}/100 on {subject["name"]}. Keep practising!', 'warning')
+            flash(f'Quiz Complete! You scored {final_score}/100 on {subject["name"]}. Keep practising!', 'warning')
         else:
-            flash(f'⚠️ Quiz Complete! You scored {final_score}/100 on {subject["name"]}. Review the material and try again.', 'danger')
-        
+            flash(f'Quiz Complete! You scored {final_score}/100 on {subject["name"]}. Review the material and try again.', 'danger')
+
         return redirect(url_for('dashboard'))
-    
-    # GET — Generate quiz questions via AI
+
+    # GET — generate quiz questions via AI (or fallback)
     from recommender import generate_quiz
     questions = generate_quiz(subject['name'])
-    
-    # Store correct answers in session for POST evaluation
+
     quiz_answers = {}
     for i, q in enumerate(questions):
         quiz_answers[f"q{i}"] = q.get("correct", 0)
     session['quiz_answers'] = quiz_answers
-    
+
     return render_template('quiz.html', subject=subject, questions=questions)
 
-# ---------- Recommendations ----------
+
+# ---------------------------------------------------------------------------
+# Recommendations
+# ---------------------------------------------------------------------------
 @app.route('/recommendations')
 def recommendations():
     if 'user_id' not in session:
         return redirect(url_for('login'))
-    
+
     from recommender import get_recommendations
     recs = get_recommendations(session['user_id'])
     return render_template('recommendations.html', recommendations=recs)
 
-# ---------- Update Profile ----------
+
+# ---------------------------------------------------------------------------
+# Update profile
+# ---------------------------------------------------------------------------
 @app.route('/update_profile', methods=['POST'])
 def update_profile():
     if 'user_id' not in session:
         return redirect(url_for('login'))
-    
-    new_branch = request.form['branch']
-    new_sem = int(request.form['semester'])
-    
-    conn = get_db_connection()
-    conn.execute(
-        "UPDATE users SET branch = ?, semester = ? WHERE id = ?",
-        (new_branch, new_sem, session['user_id'])
-    )
-    conn.commit()
-    conn.close()
-    
-    # Update session
+
+    new_branch = request.form.get('branch') or session['branch']
+    try:
+        new_sem = max(1, min(8, int(request.form.get('semester', session['semester']))))
+    except (TypeError, ValueError):
+        new_sem = session['semester']
+
+    db_manager.update_user_profile(session['user_id'], new_branch, new_sem)
+
     session['branch'] = new_branch
     session['semester'] = new_sem
-    
+    flash('Profile updated successfully.', 'success')
     return redirect(url_for('dashboard'))
 
-# ---------- View Resource (redirect to library with subject pre-selected) ----------
+
+# ---------------------------------------------------------------------------
+# View resource (redirect from recommendations -> library)
+# ---------------------------------------------------------------------------
 @app.route('/view_resource')
 def view_resource():
-    """Redirect to library page for a given subject.
-    The recommendations page links here. Previously this route was missing, causing a BuildError crash.
-    """
+    """Redirect to the library page for a given subject."""
     if 'user_id' not in session:
         return redirect(url_for('login'))
     subject = request.args.get('subject', '')
     branch = session.get('branch', '')
     semester = session.get('semester', 1)
-    # Find the subject_id from the DB if possible
-    conn = get_db_connection()
-    row = conn.execute(
-        "SELECT id FROM subjects WHERE name = ? AND branch = ? AND semester = ?",
-        (subject, branch, semester)
-    ).fetchone()
-    conn.close()
+    row = db_manager.get_subject_by_name(subject, branch, semester)
     if row:
         return redirect(url_for('library', branch=branch, semester=semester, subject_id=row['id']))
     return redirect(url_for('library', branch=branch, semester=semester))
 
-# ---------- Global Library (Grok Powered) ----------
+
+# ---------------------------------------------------------------------------
+# Global Library
+# ---------------------------------------------------------------------------
 @app.route('/library', methods=['GET', 'POST'])
 def library():
     if 'user_id' not in session:
         return redirect(url_for('login'))
-    
-    selected_branch = request.form.get('branch') or request.args.get('branch') or session['branch']
+
+    selected_branch = (
+        request.form.get('branch')
+        or request.args.get('branch')
+        or session.get('branch', 'Computer Science Engineering')
+    )
     try:
-        selected_sem = int(request.form.get('semester') or request.args.get('semester') or session['semester'])
-    except Exception:
+        selected_sem = int(
+            request.form.get('semester')
+            or request.args.get('semester')
+            or session.get('semester', 1)
+        )
+    except (TypeError, ValueError):
         selected_sem = 1
     selected_sem = max(1, min(8, selected_sem))
-        
-    # Check if a specific subject is requested for AI resources
+
     selected_subject_id = request.args.get('subject_id')
-    
-    # AI-generate subjects for the selected branch/semester
-    from recommender import generate_subjects
+
+    from recommender import generate_subjects, get_ai_resources
     subjects = generate_subjects(selected_branch, selected_sem)
-    
+
     ai_resources = None
     target_subject = None
 
     if selected_subject_id:
-        # Find the subject name
         for sub in subjects:
             if str(sub.get('id', '')) == str(selected_subject_id):
                 target_subject = sub
                 break
-        
-        if target_subject:
-            from recommender import get_ai_resources
-            ai_resources = get_ai_resources(target_subject['name'], selected_branch, selected_sem)
-    
-    return render_template('library.html', 
-                           subjects=subjects,
-                           ai_resources=ai_resources,
-                           target_subject=target_subject,
-                           current_branch=selected_branch, 
-                           current_sem=selected_sem,
-                           branches=BRANCHES)
 
-# ---------- Chatbot ----------
+        if target_subject:
+            ai_resources = get_ai_resources(target_subject['name'], selected_branch, selected_sem)
+
+    return render_template(
+        'library.html',
+        subjects=subjects,
+        ai_resources=ai_resources,
+        target_subject=target_subject,
+        current_branch=selected_branch,
+        current_sem=selected_sem,
+        branches=BRANCHES
+    )
+
+
+# ---------------------------------------------------------------------------
+# Chat endpoint (LearnBot)
+# ---------------------------------------------------------------------------
 @app.route('/chat', methods=['POST'])
 def chat():
     if 'user_id' not in session:
         return jsonify({'reply': 'Please log in to use the chatbot.'}), 401
 
-    data = request.get_json(force=True)
+    user_id = session['user_id']
+
+    # Rate limiting
+    if not _check_chat_rate(user_id):
+        return jsonify({
+            'reply': 'You are sending messages too quickly. Please wait a moment before trying again.',
+            'ai_mode': 'offline_engine'
+        }), 429
+
+    data = request.get_json(force=True, silent=True) or {}
     user_message = (data.get('message') or '').strip()
-    history = data.get('history', [])  # list of {role, content}
+    history = data.get('history', [])
 
     if not user_message:
         return jsonify({'reply': 'Please type a message.'}), 400
 
+    if len(user_message) > 2000:
+        return jsonify({'reply': 'Your message is too long. Please keep it under 2000 characters.'}), 400
+
     from recommender import chat_with_ai
-    reply = chat_with_ai(
-        user_id=session['user_id'],
+    reply, ai_mode = chat_with_ai(
+        user_id=user_id,
         user_message=user_message,
-        history=history
+        history=history,
+        return_mode=True
     )
-    return jsonify({'reply': reply})
+
+    # Persist chat turns to database for session continuity
+    try:
+        db_manager.save_chat_turn(user_id, 'user', user_message)
+        db_manager.save_chat_turn(user_id, 'assistant', reply)
+    except Exception:
+        pass
+
+    return jsonify({'reply': reply, 'ai_mode': ai_mode})
 
 
+# ---------------------------------------------------------------------------
+# Health endpoint — required for Render deployment checks
+# ---------------------------------------------------------------------------
+@app.route('/health')
+def health():
+    """Health check endpoint for Render, monitoring tools, and CI."""
+    db_status = db_manager.get_db_status()
+    groq_key = bool(os.environ.get("GROQ_API_KEY"))
+    xai_key = bool(os.environ.get("XAI_API_KEY"))
+
+    provider_name = "GroqCloud" if groq_key else ("xAI Grok" if xai_key else "None")
+
+    status = {
+        'status': 'ok',
+        'app': 'LearningAI',
+        'database': db_status,
+        'ai_provider': {
+            'configured': groq_key or xai_key,
+            'provider': provider_name,
+            'fallback_engine': 'active'
+        }
+    }
+    return jsonify(status), 200
+
+
+# ---------------------------------------------------------------------------
+# Error handlers
+# ---------------------------------------------------------------------------
+@app.errorhandler(404)
+def not_found(e):
+    return render_template('error.html', code=404, message='Page not found.'), 404
+
+
+@app.errorhandler(500)
+def server_error(e):
+    print(f"[500 Error] {e}")
+    return render_template('error.html', code=500, message='Internal server error. Please try again.'), 500
+
+
+@app.errorhandler(413)
+def request_too_large(e):
+    return jsonify({'error': 'Request too large. Maximum size is 16 MB.'}), 413
+
+
+# ---------------------------------------------------------------------------
+# Entry point
+# ---------------------------------------------------------------------------
 if __name__ == '__main__':
-    # Ensure DB exists
-    if not os.path.exists(DB_PATH):
-        try:
-            from db_init import init_db
-            init_db()
-        except Exception as e:
-            print(f"DB Init Error: {e}")
-
-    # Bind to 0.0.0.0 and use PORT environment variable if available
     port = int(os.environ.get("PORT", 5000))
     app.run(host='0.0.0.0', port=port, debug=False, use_reloader=False)

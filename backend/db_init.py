@@ -1,79 +1,62 @@
-# db_init.py
-import sqlite3
+# backend/db_init.py
+"""
+MongoDB Atlas Schema & Index Initialization for LearningAI.
+Ensures required collections and indexes exist in MongoDB Atlas.
+"""
+
 import os
+from pymongo import MongoClient, ASCENDING, DESCENDING
 
-# Updated paths for backend structure
-BASE_DIR = os.path.abspath(os.path.dirname(__file__))
-DB_PATH = os.path.join(BASE_DIR, "learning_ai.db")
+try:
+    import mongomock
+except ImportError:
+    mongomock = None
 
-def init_db():
-    conn = sqlite3.connect(DB_PATH)
-    cur = conn.cursor()
-    
-    # Enable foreign keys
-    cur.execute("PRAGMA foreign_keys = ON")
-    
-    # Create Users Table
-    cur.execute("""
-    CREATE TABLE IF NOT EXISTS users (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        name TEXT NOT NULL,
-        email TEXT UNIQUE NOT NULL,
-        password_hash TEXT NOT NULL,
-        branch TEXT NOT NULL,
-        semester INTEGER NOT NULL,
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+def get_mongo_client(uri: str | None = None):
+    """Obtain a connected MongoClient instance."""
+    uri = uri or os.environ.get("MONGODB_URI", "").strip()
+    if uri:
+        client = MongoClient(uri, serverSelectionTimeoutMS=5000)
+        client.admin.command("ping")
+        return client, False
+    elif mongomock:
+        print("[DB Init] [INFO] No MONGODB_URI set; using in-memory mock client.")
+        return mongomock.MongoClient(), True
+    else:
+        raise ValueError("MONGODB_URI is required. Please set MONGODB_URI in backend/.env")
+
+
+def init_db(uri: str | None = None) -> None:
+    """Create all required collections and indexes in MongoDB."""
+    client, is_mock = get_mongo_client(uri)
+    db_name = os.environ.get("MONGODB_DB_NAME", "learningai")
+    db = client[db_name]
+
+    # Users: unique index on lowercase email
+    db.users.create_index([("email", ASCENDING)], unique=True)
+
+    # Subjects: unique compound index on branch + semester + subject name
+    db.subjects.create_index(
+        [("branch", ASCENDING), ("semester", ASCENDING), ("name", ASCENDING)],
+        unique=True
     )
-    """)
-    
-    # Create Subjects Table
-    cur.execute("""
-    CREATE TABLE IF NOT EXISTS subjects (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        name TEXT NOT NULL,
-        branch TEXT NOT NULL,
-        semester INTEGER NOT NULL,
-        roadmap_json TEXT,
-        UNIQUE(name, branch, semester)
-    )
-    """)
-    
-    # Create Quizzes Table
-    cur.execute("""
-    CREATE TABLE IF NOT EXISTS quizzes (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        user_id INTEGER NOT NULL,
-        subject_id INTEGER NOT NULL,
-        score INTEGER NOT NULL,
-        attempted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        FOREIGN KEY (user_id) REFERENCES users(id),
-        FOREIGN KEY (subject_id) REFERENCES subjects(id)
-    )
-    """)
-    
-    # Create Resources Table
-    cur.execute("""
-    CREATE TABLE IF NOT EXISTS resources (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        subject_id INTEGER NOT NULL,
-        note_url TEXT,
-        video_url TEXT,
-        FOREIGN KEY (subject_id) REFERENCES subjects(id)
-    )
-    """)
-    
-    # Create Roadmaps Table (AI-generated career roadmaps, cached per branch)
-    cur.execute("""
-    CREATE TABLE IF NOT EXISTS roadmaps (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        branch TEXT UNIQUE NOT NULL,
-        roadmap_json TEXT NOT NULL
-    )
-    """)
-    
-    conn.commit()
-    conn.close()
-    print("Database initialized (no seed data — everything is AI-generated).")
+
+    # Roadmaps: unique index on branch
+    db.roadmaps.create_index([("branch", ASCENDING)], unique=True)
+
+    # Notes: index on student user_id and creation date
+    db.notes.create_index([("user_id", ASCENDING), ("created_at", DESCENDING)])
+
+    # Quizzes: index on user_id and attempt date
+    db.quizzes.create_index([("user_id", ASCENDING), ("attempted_at", DESCENDING)])
+
+    # Chat history: index on user_id and timestamp
+    db.chat_history.create_index([("user_id", ASCENDING), ("created_at", ASCENDING)])
+
+    cluster_info = "Mock Database" if is_mock else f"Atlas Database: '{db_name}'"
+    print(f"[DB Init] [OK] MongoDB indexes initialized successfully on {cluster_info}.")
+
 
 if __name__ == "__main__":
     init_db()
